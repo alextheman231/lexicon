@@ -4,6 +4,7 @@ import { minutesToMs } from "@alextheman/utility";
 import { parseResetPasswordData, resetPasswordDataSchema } from "@lexicon/models";
 
 import { getConnection } from "src/database/connection";
+import { TokenPurpose } from "src/models/auth/TokenPurpose";
 import resetPassword from "src/services/auth/resetPassword";
 import verifyToken from "src/services/auth/verifyToken";
 import APIError from "src/utility/errors/APIError";
@@ -23,7 +24,7 @@ function putAuthResetPassword(auth: Router) {
       const connection = getConnection();
 
       const data = parseResetPasswordData(request.body);
-      const userId = await verifyToken(data.token, "forgotten-password");
+      const userId = await verifyToken(data.token, TokenPurpose.FORGOTTEN_PASSWORD);
 
       if (data.password !== data.passwordAgain) {
         throw new APIError(

@@ -2,7 +2,7 @@ import type { Router } from "express";
 import type { ParamsDictionary } from "express-serve-static-core";
 
 import { assertNotNull, az, minutesToMs } from "@alextheman/utility";
-import { UserState } from "@lexicon/models";
+import { AuthProvider, UserState } from "@lexicon/models";
 import { authorizationCodeGrant } from "openid-client";
 import z from "zod";
 
@@ -92,7 +92,7 @@ function getAuthGoogleCallback(auth: Router) {
 
         await createUserAuthProvider(transaction, {
           userId: user.id,
-          provider: "google",
+          provider: AuthProvider.GOOGLE,
           providerUserId: claims.sub,
         });
 

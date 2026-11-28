@@ -1,4 +1,3 @@
-import type { User, UserAuthProviderInsertData } from "@lexicon/models";
 import type FactoryContext from "factory/context";
 import type UserFactory from "factory/users";
 
@@ -6,6 +5,7 @@ import type { AuthProviderSchema } from "src/database/schema";
 
 import { omitProperties } from "@alextheman/utility";
 import { faker } from "@faker-js/faker";
+import { AuthProvider, type User, type UserAuthProviderInsertData } from "@lexicon/models";
 
 import getIdFromFactoryResource from "tests/helpers/getIdFromFactoryResource";
 
@@ -34,7 +34,7 @@ class AuthProviderFactory {
     const userId = await getIdFromFactoryResource<string>(data?.user, this.users);
 
     const authProvider = await createUserAuthProvider(this.context.connection, {
-      provider: "google",
+      provider: AuthProvider.GOOGLE,
       providerUserId: faker.string.alpha(10),
       ...omitProperties(data ?? {}, "user"),
       userId,
