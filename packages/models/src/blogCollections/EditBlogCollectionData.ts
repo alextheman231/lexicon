@@ -1,5 +1,3 @@
-import type { AzParsingErrorHandler } from "@alextheman/utility";
-import type { DataError } from "@alextheman/utility/v6";
 import type z from "zod";
 
 import { az } from "@alextheman/utility";
@@ -10,9 +8,6 @@ export const editBlogCollectionDataSchema = createBlogCollectionDataSchema.omit(
 
 export type EditBlogCollectionData = z.infer<typeof editBlogCollectionDataSchema>;
 
-export function parseEditBlogCollectionData<ErrorType extends Error = DataError>(
-  input: unknown,
-  onError?: AzParsingErrorHandler<ErrorType>,
-): EditBlogCollectionData {
-  return az.with(editBlogCollectionDataSchema).parse(input, onError);
+export function parseEditBlogCollectionData(input: unknown): EditBlogCollectionData {
+  return az.with(editBlogCollectionDataSchema).parse(input);
 }

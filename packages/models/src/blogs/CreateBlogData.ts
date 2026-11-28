@@ -1,6 +1,3 @@
-import type { AzParsingErrorHandler } from "@alextheman/utility";
-import type { DataError } from "@alextheman/utility/v6";
-
 import { az } from "@alextheman/utility";
 import z from "zod";
 
@@ -14,9 +11,6 @@ export const createBlogDataSchema = z.strictObject({
 
 export type CreateBlogData = z.infer<typeof createBlogDataSchema>;
 
-export function parseCreateBlogData<ErrorType extends Error = DataError>(
-  input: unknown,
-  error?: AzParsingErrorHandler<ErrorType>,
-): CreateBlogData {
-  return az.with(createBlogDataSchema).parse(input, error);
+export function parseCreateBlogData(input: unknown): CreateBlogData {
+  return az.with(createBlogDataSchema).parse(input);
 }
