@@ -1,6 +1,3 @@
-import type { AzParsingErrorHandler } from "@alextheman/utility";
-import type { DataError } from "@alextheman/utility/v6";
-
 import { az } from "@alextheman/utility";
 import z from "zod";
 
@@ -12,9 +9,6 @@ export const completeSignUpDataSchema = z.object({
 
 export type CompleteSignUpData = z.infer<typeof completeSignUpDataSchema>;
 
-export function parseCompleteSignUpData<ErrorType extends Error = DataError>(
-  input: unknown,
-  errorHandler?: AzParsingErrorHandler<ErrorType>,
-): CompleteSignUpData {
-  return az.with(completeSignUpDataSchema).parse(input, errorHandler);
+export function parseCompleteSignUpData(input: unknown): CompleteSignUpData {
+  return az.with(completeSignUpDataSchema).parse(input);
 }

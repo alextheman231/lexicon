@@ -1,6 +1,3 @@
-import type { AzParsingErrorHandler } from "@alextheman/utility";
-import type { DataError } from "@alextheman/utility/v6";
-
 import { az } from "@alextheman/utility";
 import z from "zod";
 
@@ -12,9 +9,6 @@ export const resetPasswordDataSchema = z.object({
 
 export type ResetPasswordData = z.infer<typeof resetPasswordDataSchema>;
 
-export function parseResetPasswordData<ErrorType extends Error = DataError>(
-  input: unknown,
-  errorHandler?: AzParsingErrorHandler<ErrorType>,
-): ResetPasswordData {
-  return az.with(resetPasswordDataSchema).parse(input, errorHandler);
+export function parseResetPasswordData(input: unknown): ResetPasswordData {
+  return az.with(resetPasswordDataSchema).parse(input);
 }
