@@ -1,7 +1,7 @@
 import type { Router } from "express";
 
 import { minutesToMs } from "@alextheman/utility";
-import { parseResetPasswordData } from "@lexicon/models";
+import { parseResetPasswordData, resetPasswordDataSchema } from "@lexicon/models";
 
 import { getConnection } from "src/database/connection";
 import resetPassword from "src/services/auth/resetPassword";
@@ -9,6 +9,7 @@ import verifyToken from "src/services/auth/verifyToken";
 import APIError from "src/utility/errors/APIError";
 import handleEndpointMiddleware from "src/utility/handlers/handleEndpointMiddleware";
 import handleRateLimit from "src/utility/handlers/handleRateLimit";
+import handleRequestBodyValidation from "src/utility/handlers/handleRequestBodyValidation";
 
 function putAuthResetPassword(auth: Router) {
   auth.put(
@@ -17,16 +18,11 @@ function putAuthResetPassword(auth: Router) {
       limit: 10,
       windowMs: minutesToMs(15),
     }),
+    handleRequestBodyValidation(resetPasswordDataSchema),
     handleEndpointMiddleware(async (request, response) => {
       const connection = getConnection();
 
-      const data = parseResetPasswordData(request.body, () => {
-        return new APIError(
-          400,
-          "INVALID_RESET_PASSWORD_DATA",
-          "The reset password data is invalid.",
-        );
-      });
+      const data = parseResetPasswordData(request.body);
       const userId = await verifyToken(data.token, "forgotten-password");
 
       if (data.password !== data.passwordAgain) {

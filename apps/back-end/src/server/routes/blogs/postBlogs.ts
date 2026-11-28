@@ -1,14 +1,14 @@
 import type { Router } from "express";
 
 import { secondsToMs } from "@alextheman/utility";
-import { BlogState, parseCreateBlogData } from "@lexicon/models";
+import { BlogState, createBlogDataSchema, parseCreateBlogData } from "@lexicon/models";
 
 import { getConnection } from "src/database/connection";
-import InvalidBlogDataError from "src/server/routes/blogs/helpers/InvalidBlogDataError";
 import createBlog from "src/services/blogs/createBlog";
 import APIError from "src/utility/errors/APIError";
 import handleAuthenticatedEndpointMiddleware from "src/utility/handlers/handleAuthenticatedEndpointMiddleware";
 import handleRateLimit from "src/utility/handlers/handleRateLimit";
+import handleRequestBodyValidation from "src/utility/handlers/handleRequestBodyValidation";
 
 function postBlogs(blogs: Router) {
   blogs.post(
@@ -17,18 +17,12 @@ function postBlogs(blogs: Router) {
       limit: 5,
       windowMs: secondsToMs(10),
     }),
+    handleRequestBodyValidation(createBlogDataSchema),
     handleAuthenticatedEndpointMiddleware(async (request, response) => {
       const connection = getConnection();
 
       await connection.transaction(async (transaction) => {
-        const data = parseCreateBlogData(request.body, (error) => {
-          return new InvalidBlogDataError(
-            {
-              input: request.body,
-            },
-            error,
-          );
-        });
+        const data = parseCreateBlogData(request.body);
 
         if (data.state === BlogState.ARCHIVED) {
           throw new APIError(

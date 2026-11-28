@@ -1,15 +1,15 @@
 import type { Router } from "express";
 
 import { secondsToMs, UUID_REGEX_PATTERN } from "@alextheman/utility";
-import { parseEditBlogCollectionData } from "@lexicon/models";
+import { editBlogCollectionDataSchema, parseEditBlogCollectionData } from "@lexicon/models";
 
 import { getConnection } from "src/database/connection";
 import selectBlogCollection from "src/models/blogCollections/selectBlogCollection";
-import InvalidBlogCollectionDataError from "src/server/routes/blogCollections/helpers/InvalidBlogCollectionDataError";
 import editBlogCollection from "src/services/blogCollections/editBlogCollection";
 import ForbiddenAccessError from "src/utility/errors/ForbiddenAccessError";
 import handleAuthenticatedEndpointMiddleware from "src/utility/handlers/handleAuthenticatedEndpointMiddleware";
 import handleRateLimit from "src/utility/handlers/handleRateLimit";
+import handleRequestBodyValidation from "src/utility/handlers/handleRequestBodyValidation";
 
 function putBlogCollectionById(blogCollections: Router) {
   blogCollections.put(
@@ -18,12 +18,11 @@ function putBlogCollectionById(blogCollections: Router) {
       limit: 5,
       windowMs: secondsToMs(10),
     }),
+    handleRequestBodyValidation(editBlogCollectionDataSchema),
     handleAuthenticatedEndpointMiddleware<{ blogCollectionId: string }>(
       async (request, response) => {
         const connection = getConnection();
-        const data = parseEditBlogCollectionData(request.body, (error) => {
-          return new InvalidBlogCollectionDataError({ input: request.body }, error);
-        });
+        const data = parseEditBlogCollectionData(request.body);
         const { blogCollectionId } = request.params;
 
         await connection.transaction(async (transaction) => {

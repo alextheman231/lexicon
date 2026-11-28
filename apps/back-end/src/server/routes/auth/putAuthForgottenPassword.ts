@@ -1,14 +1,18 @@
 import type { Router } from "express";
 
 import { minutesToMs } from "@alextheman/utility";
-import { EmailIdent, parseForgottenPasswordData } from "@lexicon/models";
+import {
+  EmailIdent,
+  forgottenPasswordDataSchema,
+  parseForgottenPasswordData,
+} from "@lexicon/models";
 
 import { getConnection } from "src/database/connection";
 import selectUser from "src/models/users/selectUser";
 import createEmail from "src/services/emails/createEmail";
-import APIError from "src/utility/errors/APIError";
 import handleEndpointMiddleware from "src/utility/handlers/handleEndpointMiddleware";
 import handleRateLimit from "src/utility/handlers/handleRateLimit";
+import handleRequestBodyValidation from "src/utility/handlers/handleRequestBodyValidation";
 
 function putAuthForgottenPassword(auth: Router) {
   auth.put(
@@ -17,19 +21,11 @@ function putAuthForgottenPassword(auth: Router) {
       limit: 10,
       windowMs: minutesToMs(15),
     }),
+    handleRequestBodyValidation(forgottenPasswordDataSchema),
     handleEndpointMiddleware(async (request, response) => {
       const connection = getConnection();
 
-      const data = parseForgottenPasswordData(request.body, () => {
-        return new APIError(
-          400,
-          "INVALID_FORGOTTEN_PASSWORD_DATA",
-          "The forgotten password data is invalid.",
-          {
-            input: request.body,
-          },
-        );
-      });
+      const data = parseForgottenPasswordData(request.body);
 
       await connection.transaction(async (transaction) => {
         const user = await selectUser(transaction, { email: data.email });

@@ -1,7 +1,7 @@
 import type { Router } from "express";
 
 import { minutesToMs } from "@alextheman/utility";
-import { parseSignInData } from "@lexicon/models";
+import { parseSignInData, signInDataSchema } from "@lexicon/models";
 
 import { getConnection } from "src/database/connection";
 import selectUser from "src/models/users/selectUser";
@@ -9,9 +9,9 @@ import loadCookies from "src/server/routes/auth/helpers/loadCookies";
 import InvalidCredentialsError from "src/services/auth/errors/InvalidCredentialsError";
 import verifyPassword from "src/services/auth/verifyPassword";
 import createUserSession from "src/services/userSessions/createUserSession";
-import APIError from "src/utility/errors/APIError";
 import handleEndpointMiddleware from "src/utility/handlers/handleEndpointMiddleware";
 import handleRateLimit from "src/utility/handlers/handleRateLimit";
+import handleRequestBodyValidation from "src/utility/handlers/handleRequestBodyValidation";
 
 function postAuthLogin(auth: Router) {
   auth.post(
@@ -20,15 +20,12 @@ function postAuthLogin(auth: Router) {
       windowMs: minutesToMs(15),
       limit: 10,
     }),
+    handleRequestBodyValidation(signInDataSchema),
     handleEndpointMiddleware(async (request, response) => {
       const connection = getConnection();
       const COOKIES = loadCookies();
 
-      const data = parseSignInData(request.body, () => {
-        return new APIError(400, "INVALID_SIGN_IN_DATA", "The sign-in data is invalid.", {
-          input: request.body,
-        });
-      });
+      const data = parseSignInData(request.body);
 
       const session = await connection.transaction(async (transaction) => {
         const user = await selectUser(transaction, { email: data.email });

@@ -1,7 +1,7 @@
 import type { Router } from "express";
 
 import { minutesToMs } from "@alextheman/utility";
-import { parseCompleteSignUpData, UserState } from "@lexicon/models";
+import { completeSignUpDataSchema, parseCompleteSignUpData, UserState } from "@lexicon/models";
 
 import { getConnection } from "src/database/connection";
 import resetPassword from "src/services/auth/resetPassword";
@@ -10,6 +10,7 @@ import changeUserState from "src/services/users/changeUserState";
 import APIError from "src/utility/errors/APIError";
 import handleEndpointMiddleware from "src/utility/handlers/handleEndpointMiddleware";
 import handleRateLimit from "src/utility/handlers/handleRateLimit";
+import handleRequestBodyValidation from "src/utility/handlers/handleRequestBodyValidation";
 
 function putAuthCompleteSignUp(auth: Router) {
   auth.put(
@@ -18,12 +19,11 @@ function putAuthCompleteSignUp(auth: Router) {
       limit: 10,
       windowMs: minutesToMs(15),
     }),
+    handleRequestBodyValidation(completeSignUpDataSchema),
     handleEndpointMiddleware(async (request, response) => {
       const connection = getConnection();
 
-      const data = parseCompleteSignUpData(request.body, () => {
-        return new APIError(400, "INVALID_SIGN_UP_DATA", "The reset password data is invalid.");
-      });
+      const data = parseCompleteSignUpData(request.body);
       const userId = await verifyToken(data.token, "complete-sign-up");
 
       if (data.password !== data.passwordAgain) {

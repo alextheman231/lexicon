@@ -1,7 +1,7 @@
 import type { Router } from "express";
 
-import { UUID_REGEX_PATTERN } from "@alextheman/utility";
-import { parseEditBlogStateData } from "@lexicon/models";
+import { secondsToMs, UUID_REGEX_PATTERN } from "@alextheman/utility";
+import { editBlogStateDataSchema, parseEditBlogStateData } from "@lexicon/models";
 
 import { getConnection } from "src/database/connection";
 import selectBlog from "src/models/blogs/selectBlog";
@@ -11,10 +11,17 @@ import DataError from "src/utility/errors/DataError";
 import ForbiddenAccessError from "src/utility/errors/ForbiddenAccessError";
 import ResourceNotFoundError from "src/utility/errors/ResourceNotFoundError";
 import handleAuthenticatedEndpointMiddleware from "src/utility/handlers/handleAuthenticatedEndpointMiddleware";
+import handleRateLimit from "src/utility/handlers/handleRateLimit";
+import handleRequestBodyValidation from "src/utility/handlers/handleRequestBodyValidation";
 
 function putBlogStateById(blogs: Router) {
   blogs.put(
     RegExp(`^/(?<blogId>${UUID_REGEX_PATTERN})/state`),
+    handleRateLimit({
+      limit: 5,
+      windowMs: secondsToMs(10),
+    }),
+    handleRequestBodyValidation(editBlogStateDataSchema),
     handleAuthenticatedEndpointMiddleware<{ blogId: string }>(async (request, response) => {
       const connection = getConnection();
 

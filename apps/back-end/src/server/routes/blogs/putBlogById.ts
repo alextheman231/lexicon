@@ -1,7 +1,7 @@
 import type { Router } from "express";
 
 import { secondsToMs, UUID_REGEX_PATTERN } from "@alextheman/utility";
-import { parseEditBlogData } from "@lexicon/models";
+import { editBlogDataSchema, parseEditBlogData } from "@lexicon/models";
 
 import { getConnection } from "src/database/connection";
 import selectBlog from "src/models/blogs/selectBlog";
@@ -13,6 +13,7 @@ import ForbiddenAccessError from "src/utility/errors/ForbiddenAccessError";
 import ResourceNotFoundError from "src/utility/errors/ResourceNotFoundError";
 import handleAuthenticatedEndpointMiddleware from "src/utility/handlers/handleAuthenticatedEndpointMiddleware";
 import handleRateLimit from "src/utility/handlers/handleRateLimit";
+import handleRequestBodyValidation from "src/utility/handlers/handleRequestBodyValidation";
 
 function putBlogById(blogs: Router) {
   blogs.put(
@@ -21,6 +22,7 @@ function putBlogById(blogs: Router) {
       limit: 5,
       windowMs: secondsToMs(10),
     }),
+    handleRequestBodyValidation(editBlogDataSchema),
     handleAuthenticatedEndpointMiddleware<{ blogId: string }>(async (request, response) => {
       const connection = getConnection();
 

@@ -2,9 +2,9 @@ import { az } from "@alextheman/utility";
 import z from "zod";
 
 import { BlogState } from "src/blogs/BlogState";
-import { createBlogSchema } from "src/blogs/CreateBlogData";
+import { createBlogDataSchema } from "src/blogs/CreateBlogData";
 
-export const blogUpdateSchema = createBlogSchema
+export const editBlogDataSchema = createBlogDataSchema
   .omit({
     state: true,
   })
@@ -12,8 +12,8 @@ export const blogUpdateSchema = createBlogSchema
     state: z.enum(BlogState),
   });
 
-export type EditBlogData = z.infer<typeof blogUpdateSchema>;
+export type EditBlogData = z.infer<typeof editBlogDataSchema>;
 
 export function parseEditBlogData(input: unknown): EditBlogData {
-  return az.with(blogUpdateSchema).parse(input);
+  return az.with(editBlogDataSchema).parse(input);
 }

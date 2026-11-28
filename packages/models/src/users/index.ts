@@ -1,10 +1,16 @@
-export { parseCreateUserData } from "src/users/CreateUserData";
+export { createUserDataSchema, parseCreateUserData } from "src/users/CreateUserData";
 export { parseUser, parseUsers } from "src/users/User";
 export { userInfoSchema, parseUserInfo } from "src/users/UserInfo";
 export { userProfileSchema, parseUserProfile } from "src/users/UserProfile";
 export { userProfileFormSchema } from "src/users/UserProfileForm";
-export { parseUserProfileInsertData } from "src/users/UserProfileInsertData";
-export { parseUserProfileUpdateData } from "src/users/UserProfileUpdateData";
+export {
+  userProfileInsertSchema,
+  parseUserProfileInsertData,
+} from "src/users/UserProfileInsertData";
+export {
+  userProfileUpdateSchema,
+  parseUserProfileUpdateData,
+} from "src/users/UserProfileUpdateData";
 export { UserState } from "src/users/UserState";
 export {
   userStateHistorySchema,
