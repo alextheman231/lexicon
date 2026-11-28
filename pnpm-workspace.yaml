@@ -13,3 +13,6 @@ minimumReleaseAgeExclude:
 ignoreWorkspaceRootCheck: true
 patchedDependencies:
   drizzle-kit: patches/drizzle-kit.patch
+permissions:
+  tsdown:
+    skills: false
