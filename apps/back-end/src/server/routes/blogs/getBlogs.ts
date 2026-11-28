@@ -1,7 +1,7 @@
 import type { Router } from "express";
 
 import { secondsToMs } from "@alextheman/utility";
-import { BlogState, parseBlogsFilter } from "@lexicon/models";
+import { blogsFilterSchema, BlogState, parseBlogsFilter } from "@lexicon/models";
 
 import { getConnection } from "src/database/connection";
 import countBlogs from "src/services/blogs/countBlogs";
@@ -9,6 +9,7 @@ import loadBlogSummaries from "src/services/blogs/loadBlogSummaries";
 import queryBlogIds from "src/services/blogs/queryBlogIds";
 import ForbiddenAccessError from "src/utility/errors/ForbiddenAccessError";
 import handleEndpointMiddleware from "src/utility/handlers/handleEndpointMiddleware";
+import handleQueryStringValidation from "src/utility/handlers/handleQueryStringValidation";
 import handleRateLimit from "src/utility/handlers/handleRateLimit";
 
 function getBlogs(blogs: Router) {
@@ -18,6 +19,7 @@ function getBlogs(blogs: Router) {
       limit: 30,
       windowMs: secondsToMs(10),
     }),
+    handleQueryStringValidation(blogsFilterSchema),
     handleEndpointMiddleware(async (request, response) => {
       const connection = getConnection();
       const parsedFilters = parseBlogsFilter(request.query);
