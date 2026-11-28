@@ -13,6 +13,7 @@ const userInfoFormSchema = z.object({
   displayName: az.field(z.string().nullable()),
   description: az.field(z.string().nullable()),
   dateOfBirth: az.field(az.fieldDate()),
+  persistDateOfBirth: z.boolean(),
 });
 
 export type UserInfoFormInputType = z.input<typeof userInfoFormSchema>;
@@ -83,7 +84,17 @@ function UserInfoForm({ defaultValues, onSubmit, back }: UserInfoFormProps) {
                 <field.DateField
                   fullWidth
                   label="Date of birth"
-                  helperText="We use this to verify your age."
+                  helperText="We use this to verify your age. Persisting this data is optional - if you'd like us to store this data for future use, please check the checkbox below. If you leave it unchecked we will only use this to verify your age and will not store it."
+                />
+              );
+            }}
+          </form.AppField>
+          <form.AppField name="persistDateOfBirth">
+            {(field) => {
+              return (
+                <field.CheckboxField
+                  fullWidth
+                  label="By checking this box, I agree to let Lexicon store my date of birth after age verification."
                 />
               );
             }}

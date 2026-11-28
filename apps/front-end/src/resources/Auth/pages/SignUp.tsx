@@ -31,6 +31,7 @@ function SignUp() {
           displayName: "",
           description: "",
           dateOfBirth: "",
+          persistDateOfBirth: false,
         }}
         onSubmit={onSubmit}
         back="/"

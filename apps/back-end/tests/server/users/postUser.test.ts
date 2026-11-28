@@ -28,6 +28,7 @@ describe("POST /api/v1/users", () => {
       description: "I am a user",
       email: "test@example.com",
       dateOfBirth: new Date("2003-07-15T00:00:00.000Z"),
+      persistDateOfBirth: true,
     };
 
     const {
@@ -66,6 +67,7 @@ describe("POST /api/v1/users", () => {
       description: "I am a user",
       email: "test@example.com",
       dateOfBirth: new Date("2003-07-15T00:00:00.000Z"),
+      persistDateOfBirth: true,
     };
 
     const {
@@ -101,6 +103,7 @@ describe("POST /api/v1/users", () => {
       description: "I am a user",
       email: "test@example.com",
       dateOfBirth: new Date(`${today.getFullYear() - 11}-07-15T00:00:00.000Z`),
+      persistDateOfBirth: true,
     };
 
     const { body } = await testClient.post("/api/v1/users").send(data).expect(400);
@@ -110,5 +113,28 @@ describe("POST /api/v1/users", () => {
     });
 
     expect(error.code).toBe(LexiconErrorCode.INVALID_AGE);
+  });
+  test("Does not persist date of birth if opted out of", async () => {
+    const fixtures = new TestFixtures();
+
+    const { connection } = fixtures;
+
+    const data: CreateUserData = {
+      username: "test_user",
+      displayName: "Test user",
+      description: "I am a user",
+      email: "test@example.com",
+      dateOfBirth: new Date("2003-07-15T00:00:00.000Z"),
+      persistDateOfBirth: false,
+    };
+
+    const {
+      body: { id },
+    } = await testClient.post("/api/v1/users").send(data).expect(201);
+    const userId = az.with(z.uuid()).parse(id);
+
+    const user = await selectUser(connection, { userId });
+    assertNotNull(user);
+    expect(user.dateOfBirth).toBeNull();
   });
 });

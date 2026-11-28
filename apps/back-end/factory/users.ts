@@ -1,7 +1,8 @@
-import type { CreateUserData, User } from "@lexicon/models";
+import type { User } from "@lexicon/models";
 import type FactoryContext from "factory/context";
 
 import type { UserInsert } from "src/database/schema";
+import type { CreateUserData } from "src/services/users/createUser";
 
 import { omitProperties } from "@alextheman/utility";
 import { faker } from "@faker-js/faker";
@@ -41,7 +42,7 @@ class UserFactory {
       }
     }
 
-    const userTemplate: CreateUserData & { id?: string | undefined; state: UserState } = {
+    const userTemplate: CreateUserData & { id?: string | undefined } = {
       username,
       displayName: faker.internet.displayName(),
       description: faker.lorem.paragraph(),

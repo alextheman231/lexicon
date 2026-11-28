@@ -6,6 +6,7 @@ export const createUserDataSchema = z.object({
   description: z.string().nullable(),
   displayName: z.string().max(50).nullable(),
   email: z.email(),
+  persistDateOfBirth: z.boolean(),
   username: z.string().max(100),
 });
 
