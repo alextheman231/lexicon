@@ -196,8 +196,8 @@ importers:
         version: 4.6.7
     devDependencies:
       '@alextheman/configs':
-        specifier: 1.5.2
-        version: 1.5.2(oxfmt@0.79.0)(oxlint-tsgolint@7.0.2008)(oxlint@1.94.0(oxlint-tsgolint@7.0.2008))(zod@4.6.7)
+        specifier: 1.5.3
+        version: 1.5.3(oxfmt@0.79.0)(oxlint-tsgolint@7.0.2008)(oxlint@1.94.0(oxlint-tsgolint@7.0.2008))(zod@4.6.7)
       '@faker-js/faker':
         specifier: 10.6.0
         version: 10.6.0
@@ -494,8 +494,8 @@ packages:
       react-dom: '>=19.0.0'
       wouter: '>=3.9.0'
 
-  '@alextheman/configs@1.5.2':
-    resolution: {integrity: sha512-azYtJOT78gt1gU+9x198YrVIkgdBOvACgH6vIEAI+ILzD9s1T3grhM4feG6KKASHuJoUpUQaC8jBTlm/rJreeA==}
+  '@alextheman/configs@1.5.3':
+    resolution: {integrity: sha512-2ZzD3PRfl4PAouzpEVfn1b8P76zyRLD6slzEvCdDJ+Ep4e7t5dervC7oUgZpMPIsmK5UP5vF/Q+D5ZQdgy9uRg==}
     peerDependencies:
       oxfmt: '>=0.79.0'
       oxlint: '>=1.94.0'
@@ -4572,7 +4572,7 @@ snapshots:
       wouter: 3.13.0(react@19.3.1)
       zod: 4.6.7
 
-  '@alextheman/configs@1.5.2(oxfmt@0.79.0)(oxlint-tsgolint@7.0.2008)(oxlint@1.94.0(oxlint-tsgolint@7.0.2008))(zod@4.6.7)':
+  '@alextheman/configs@1.5.3(oxfmt@0.79.0)(oxlint-tsgolint@7.0.2008)(oxlint@1.94.0(oxlint-tsgolint@7.0.2008))(zod@4.6.7)':
     dependencies:
       '@alextheman/utility': 5.32.2(zod@4.6.7)
     optionalDependencies:
