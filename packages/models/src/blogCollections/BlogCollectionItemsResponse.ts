@@ -1,6 +1,3 @@
-import type { DataError } from "@alextheman/utility/v6";
-import type { ZodError } from "zod";
-
 import { az } from "@alextheman/utility";
 import z from "zod";
 
@@ -11,9 +8,6 @@ export const blogCollectionItemsResponseSchema = z.object({
   items: z.array(blogCollectionItemSummarySchema),
 });
 export type BlogCollectionItemsResponse = z.infer<typeof blogCollectionItemsResponseSchema>;
-export function parseBlogCollectionItemsResponse<ErrorType extends Error = DataError>(
-  input: unknown,
-  onError?: ErrorType | ((zodError: ZodError) => ErrorType | void),
-): BlogCollectionItemsResponse {
-  return az.with(blogCollectionItemsResponseSchema).parse(input, onError);
+export function parseBlogCollectionItemsResponse(input: unknown): BlogCollectionItemsResponse {
+  return az.with(blogCollectionItemsResponseSchema).parse(input);
 }

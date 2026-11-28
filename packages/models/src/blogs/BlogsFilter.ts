@@ -3,7 +3,7 @@ import z from "zod";
 
 import { BlogState } from "src/blogs/BlogState";
 
-const blogsFilterSchema = z.object({
+export const blogsFilterSchema = z.object({
   authorId: z.uuid().optional(),
   pageNumber: az.fieldNumber().int().optional(),
   pageSize: az.fieldNumber().int().optional(),

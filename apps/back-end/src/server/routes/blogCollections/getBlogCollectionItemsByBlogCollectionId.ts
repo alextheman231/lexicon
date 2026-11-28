@@ -2,16 +2,16 @@ import type { BlogCollectionItemsFilter } from "@lexicon/models";
 import type { Router } from "express";
 
 import { secondsToMs, UUID_REGEX_PATTERN } from "@alextheman/utility";
-import { parseBlogCollectionItemsFilter } from "@lexicon/models";
+import { blogCollectionItemsFilterSchema, parseBlogCollectionItemsFilter } from "@lexicon/models";
 
 import { getConnection } from "src/database/connection";
 import selectBlogCollection from "src/models/blogCollections/selectBlogCollection";
 import countBlogCollectionItems from "src/services/blogCollections/countBlogCollectionItems";
 import loadBlogCollectionItemSummaries from "src/services/blogCollections/loadBlogCollectionItemSummaries";
 import queryBlogCollectionItemIds from "src/services/blogCollections/queryBlogCollectionItemIds";
-import InvalidQueryStringError from "src/utility/errors/InvalidQueryStringError";
 import ResourceNotFoundError from "src/utility/errors/ResourceNotFoundError";
 import handleEndpointMiddleware from "src/utility/handlers/handleEndpointMiddleware";
+import handleQueryStringValidation from "src/utility/handlers/handleQueryStringValidation";
 import handleRateLimit from "src/utility/handlers/handleRateLimit";
 
 function getBlogCollectionItemsByBlogCollectionId(blogCollections: Router) {
@@ -21,6 +21,7 @@ function getBlogCollectionItemsByBlogCollectionId(blogCollections: Router) {
       limit: 30,
       windowMs: secondsToMs(10),
     }),
+    handleQueryStringValidation(blogCollectionItemsFilterSchema),
     handleEndpointMiddleware<{ blogCollectionId: string }>(async (request, response) => {
       const connection = getConnection();
       const { blogCollectionId } = request.params;
@@ -34,9 +35,7 @@ function getBlogCollectionItemsByBlogCollectionId(blogCollections: Router) {
         });
       }
 
-      const parsedFilters = parseBlogCollectionItemsFilter(request.query, (error) => {
-        return new InvalidQueryStringError({ query: request.query }, error);
-      });
+      const parsedFilters = parseBlogCollectionItemsFilter(request.query);
 
       const filters: BlogCollectionItemsFilter = {
         sortColumn: "itemNumber",

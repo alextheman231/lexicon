@@ -1,14 +1,14 @@
 import type { Router } from "express";
 
-import { az, secondsToMs, UUID_REGEX_PATTERN } from "@alextheman/utility";
-import { blogQueryStringSchema, BlogState } from "@lexicon/models";
+import { secondsToMs, UUID_REGEX_PATTERN } from "@alextheman/utility";
+import { blogQueryStringSchema, BlogState, parseBlogQueryString } from "@lexicon/models";
 
 import { getConnection } from "src/database/connection";
 import findLatestBlogVersion from "src/services/blogs/findLatestBlogVersion";
 import loadBlogView from "src/services/blogs/loadBlogView";
-import InvalidQueryStringError from "src/utility/errors/InvalidQueryStringError";
 import ResourceNotFoundError from "src/utility/errors/ResourceNotFoundError";
 import handleEndpointMiddleware from "src/utility/handlers/handleEndpointMiddleware";
+import handleQueryStringValidation from "src/utility/handlers/handleQueryStringValidation";
 import handleRateLimit from "src/utility/handlers/handleRateLimit";
 
 function getBlogById(blogs: Router) {
@@ -18,12 +18,11 @@ function getBlogById(blogs: Router) {
       limit: 30,
       windowMs: secondsToMs(10),
     }),
+    handleQueryStringValidation(blogQueryStringSchema),
     handleEndpointMiddleware<{ blogId: string }>(async (request, response) => {
       const connection = getConnection();
 
-      const { revisionNumber } = az.with(blogQueryStringSchema).parse(request.query, (error) => {
-        return new InvalidQueryStringError({ query: request.query }, error);
-      });
+      const { revisionNumber } = parseBlogQueryString(request.query);
       const { blogId } = request.params;
 
       const blog = await loadBlogView(connection, { blogId, revisionNumber });
