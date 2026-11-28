@@ -1,7 +1,7 @@
 import type { ObjectValue } from "@alextheman/utility";
 
 export const UserState = {
-  UNVERIFIED: "unverified",
+  INCOMPLETE: "incomplete",
   VERIFIED: "verified",
 } as const;
 
