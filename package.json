@@ -31,7 +31,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@alextheman/configs": "1.5.2",
+    "@alextheman/configs": "1.5.3",
     "@faker-js/faker": "10.6.0",
     "@types/node": "26.6.6",
     "alex-c-line": "2.18.3",

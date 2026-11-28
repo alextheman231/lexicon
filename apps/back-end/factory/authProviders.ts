@@ -1,3 +1,4 @@
+import type { User, UserAuthProviderInsertData } from "@lexicon/models";
 import type FactoryContext from "factory/context";
 import type UserFactory from "factory/users";
 
@@ -5,7 +6,7 @@ import type { AuthProviderSchema } from "src/database/schema";
 
 import { omitProperties } from "@alextheman/utility";
 import { faker } from "@faker-js/faker";
-import { AuthProvider, type User, type UserAuthProviderInsertData } from "@lexicon/models";
+import { AuthProvider } from "@lexicon/models";
 
 import getIdFromFactoryResource from "tests/helpers/getIdFromFactoryResource";
 
