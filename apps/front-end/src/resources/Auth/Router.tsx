@@ -2,6 +2,8 @@ import { Switch } from "@alextheman/components/routing";
 import { UUID_REGEX_PATTERN } from "@alextheman/utility";
 import { Route } from "wouter";
 
+import AuthRequired from "src/components/AuthRequired";
+import ChangePassword from "src/resources/Auth/pages/ChangePassword";
 import CompleteSignUp from "src/resources/Auth/pages/CompleteSignUp";
 import CompleteSignUpMessagePage from "src/resources/Auth/pages/CompleteSignUpMessagePage";
 import ForgottenPassword from "src/resources/Auth/pages/ForgottenPassword";
@@ -30,6 +32,11 @@ function AuthRouter() {
       </Route>
       <Route path="/reset-password">
         <ResetPassword />
+      </Route>
+      <Route path="/change-password">
+        <AuthRequired>
+          <ChangePassword />
+        </AuthRequired>
       </Route>
       <Route<{ userId: string }>
         path={RegExp(`^/sign-up/(?<userId>${UUID_REGEX_PATTERN})/email-redirect`)}

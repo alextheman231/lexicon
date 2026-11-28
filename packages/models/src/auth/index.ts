@@ -13,6 +13,8 @@ export { parseUserAuthProviderInsertData } from "src/auth/UserAuthProviderInsert
 export { signInDataSchema, parseSignInData } from "src/auth/SignInData";
 export { parseResetPasswordData, resetPasswordDataSchema } from "src/auth/ResetPasswordData";
 
+export * from "src/auth/ChangePasswordData";
+
 export type { SignInData } from "src/auth/SignInData";
 export type { EndToEndAuthInsertData } from "src/auth/EndToEndAuthInsertData";
 export type { ResetPasswordData } from "src/auth/ResetPasswordData";

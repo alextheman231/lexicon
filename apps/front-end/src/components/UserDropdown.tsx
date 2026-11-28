@@ -18,6 +18,7 @@ import {
   MdAccountCircle,
   MdCreate,
   MdError,
+  MdLock,
   MdLogin,
   MdLogout,
   MdManageAccounts,
@@ -126,6 +127,12 @@ function UserDropdown() {
                     <MdAccountCircle />
                   </ListItemIcon>
                   <Typography>Upload Profile Picture</Typography>
+                </DropdownMenuItem>
+                <DropdownMenuItem component={InternalLink} to="/auth/change-password">
+                  <ListItemIcon>
+                    <MdLock />
+                  </ListItemIcon>
+                  <Typography>Change Password</Typography>
                 </DropdownMenuItem>
                 <DropdownMenuItem component={InternalLink} to="/account/edit">
                   <ListItemIcon>

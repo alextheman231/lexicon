@@ -46,26 +46,12 @@ function ResetPasswordForm({ onSubmit }: ResetPasswordFormProps) {
       <CardContent>
         <form.AppField name="password">
           {(field) => {
-            return (
-              <field.PasswordWithStrengthField
-                autoComplete="new-password"
-                fullWidth
-                label="Password"
-                required
-              />
-            );
+            return <field.PasswordWithStrengthField fullWidth label="Password" required />;
           }}
         </form.AppField>
         <form.AppField name="passwordAgain">
           {(field) => {
-            return (
-              <field.PasswordField
-                autoComplete="new-password"
-                fullWidth
-                label="Confirm Password"
-                required
-              />
-            );
+            return <field.PasswordField fullWidth label="Confirm Password" required />;
           }}
         </form.AppField>
       </CardContent>
