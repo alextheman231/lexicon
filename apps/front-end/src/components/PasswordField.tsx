@@ -46,6 +46,7 @@ function PasswordField({ helperText, ...props }: PasswordFieldProps) {
       helperText={combineHelperText(helperText, field.state.meta.errors)}
       margin="normal"
       type={showPassword ? "text" : "password"}
+      autoComplete="new-password"
     />
   );
 }
