@@ -1,4 +1,4 @@
-import type { CreateUserData, User, UserState } from "@lexicon/models";
+import type { CreateUserData as CreateUserDataModel, User, UserState } from "@lexicon/models";
 
 import type { Connection } from "src/database/connection";
 
@@ -8,10 +8,12 @@ import z from "zod";
 import insertUser from "src/models/users/insertUser";
 import insertUserStateHistory from "src/models/users/insertUserStateHistory";
 
-async function createUser(
-  connection: Connection,
-  data: Omit<CreateUserData, "dateOfBirth"> & { dateOfBirth?: Date; state: UserState },
-): Promise<User> {
+export type CreateUserData = Omit<CreateUserDataModel, "dateOfBirth" | "persistDateOfBirth"> & {
+  dateOfBirth?: Date;
+  state: UserState;
+};
+
+async function createUser(connection: Connection, data: CreateUserData): Promise<User> {
   const user = await insertUser(connection, {
     ...data,
     dateOfBirth: data.dateOfBirth?.toISOString(),

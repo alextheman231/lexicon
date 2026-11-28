@@ -1,6 +1,8 @@
 import type { Router } from "express";
 
-import { secondsToMs } from "@alextheman/utility";
+import type { CreateUserData } from "src/services/users/createUser";
+
+import { omitProperties, secondsToMs } from "@alextheman/utility";
 import { createUserDataSchema, EmailIdent, parseCreateUserData, UserState } from "@lexicon/models";
 
 import { getConnection } from "src/database/connection";
@@ -22,13 +24,17 @@ function postUser(users: Router) {
     handleEndpointMiddleware(async (request, response) => {
       const connection = getConnection();
 
-      const data = parseCreateUserData(request.body);
+      const initialData = parseCreateUserData(request.body);
 
       const today = new Date();
       const minimumDateOfBirth = new Date(today);
       minimumDateOfBirth.setFullYear(today.getFullYear() - 13);
 
-      if (data.dateOfBirth > minimumDateOfBirth) {
+      const data: Omit<CreateUserData, "state"> = initialData.persistDateOfBirth
+        ? omitProperties(initialData, "persistDateOfBirth")
+        : omitProperties(initialData, ["dateOfBirth", "persistDateOfBirth"]);
+
+      if (initialData.dateOfBirth > minimumDateOfBirth) {
         throw new APIError(
           400,
           "INVALID_AGE",
