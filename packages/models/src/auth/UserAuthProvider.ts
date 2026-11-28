@@ -3,7 +3,7 @@ import z from "zod";
 
 import { AuthProvider } from "src/auth/AuthProvider";
 
-const userAuthProviderSchema = z.object({
+export const userAuthProviderSchema = z.object({
   createdAt: z.coerce.date(),
   id: z.uuid(),
   provider: z.enum(AuthProvider),

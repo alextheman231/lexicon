@@ -1,7 +1,7 @@
 import type { Router } from "express";
 
 import { minutesToMs } from "@alextheman/utility";
-import { parseEndToEndAuthInsertData } from "@lexicon/models";
+import { endToEndAuthInsertSchema, parseEndToEndAuthInsertData } from "@lexicon/models";
 
 import { getConnection } from "src/database/connection";
 import selectUser from "src/models/users/selectUser";
@@ -11,6 +11,7 @@ import APIError from "src/utility/errors/APIError";
 import allowEnvironments from "src/utility/handlers/allowEnvironments";
 import handleEndpointMiddleware from "src/utility/handlers/handleEndpointMiddleware";
 import handleRateLimit from "src/utility/handlers/handleRateLimit";
+import handleRequestBodyValidation from "src/utility/handlers/handleRequestBodyValidation";
 
 function postAuthEndToEnd(auth: Router) {
   auth.post(
@@ -20,6 +21,7 @@ function postAuthEndToEnd(auth: Router) {
       limit: 10,
     }),
     allowEnvironments(["end-to-end"]),
+    handleRequestBodyValidation(endToEndAuthInsertSchema),
     handleEndpointMiddleware(async (request, response) => {
       const COOKIES = loadCookies();
       const connection = getConnection();

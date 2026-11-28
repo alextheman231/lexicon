@@ -7,8 +7,8 @@ export { parseBlogStateHistory, parseBlogStateHistoryRow } from "src/blogs/BlogS
 export { parseBlogSummariesResponse } from "src/blogs/BlogSummariesResponse";
 export { parseBlogSummary, parseBlogSummaries } from "src/blogs/BlogSummary";
 export { parseBlogView } from "src/blogs/BlogView";
-export { parseCreateBlogData } from "src/blogs/CreateBlogData";
-export { parseEditBlogData } from "src/blogs/EditBlogData";
+export { createBlogDataSchema, parseCreateBlogData } from "src/blogs/CreateBlogData";
+export { editBlogDataSchema, parseEditBlogData } from "src/blogs/EditBlogData";
 export { parseEditBlogStateData, editBlogStateDataSchema } from "src/blogs/EditBlogStateData";
 export {
   parsePutBlogToBlogCollectionsData,

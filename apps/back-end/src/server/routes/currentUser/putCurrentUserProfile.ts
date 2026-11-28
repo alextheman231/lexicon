@@ -1,12 +1,13 @@
 import type { Router } from "express";
 
 import { secondsToMs } from "@alextheman/utility";
-import { parseUser, parseUserProfileUpdateData } from "@lexicon/models";
+import { parseUser, parseUserProfileUpdateData, userProfileUpdateSchema } from "@lexicon/models";
 
 import { getConnection } from "src/database/connection";
 import editUserProfile from "src/services/users/editUserProfile";
 import handleAuthenticatedEndpointMiddleware from "src/utility/handlers/handleAuthenticatedEndpointMiddleware";
 import handleRateLimit from "src/utility/handlers/handleRateLimit";
+import handleRequestBodyValidation from "src/utility/handlers/handleRequestBodyValidation";
 
 function putCurrentUserProfile(currentUser: Router) {
   currentUser.put(
@@ -15,6 +16,7 @@ function putCurrentUserProfile(currentUser: Router) {
       limit: 5,
       windowMs: secondsToMs(10),
     }),
+    handleRequestBodyValidation(userProfileUpdateSchema),
     handleAuthenticatedEndpointMiddleware(async (request, response) => {
       const connection = getConnection();
       const user = parseUser(request.user);

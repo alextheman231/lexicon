@@ -4,7 +4,7 @@ import { az } from "@alextheman/utility";
 
 import { userProfileInsertSchema } from "src/users/UserProfileInsertData";
 
-const userProfileUpdateSchema = userProfileInsertSchema;
+export const userProfileUpdateSchema = userProfileInsertSchema;
 
 export type UserProfileUpdateData = z.infer<typeof userProfileInsertSchema>;
 

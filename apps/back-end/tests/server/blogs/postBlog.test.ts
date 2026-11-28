@@ -11,6 +11,8 @@ import { randomUUID } from "node:crypto";
 import TestFixtures from "tests/fixtures";
 import testClient from "tests/fixtures/testClient";
 
+import { LexiconErrorCode } from "src/utility/errors/LexiconErrorCode";
+
 describe("POST /api/v1/blogs", () => {
   test("Inserts a blog into the database", async () => {
     const fixtures = new TestFixtures();
@@ -64,12 +66,11 @@ describe("POST /api/v1/blogs", () => {
 
     const { body } = await testClient.post("/api/v1/blogs").send(data).expect(400);
 
-    const error = DataError.expectError(() => {
+    const error = CodeError.expectError(() => {
       throw body.error;
     });
 
-    expect(error.data.input).toEqual(data);
-    expect(error.code).toBe("INVALID_BLOG_DATA");
+    expect(error.code).toBe(LexiconErrorCode.BAD_REQUEST);
   });
   test("If state is published, also set publishedAt", async () => {
     const fixtures = new TestFixtures();

@@ -4,7 +4,10 @@ export {
   forgottenPasswordDataSchema,
   parseForgottenPasswordData,
 } from "src/auth/ForgottenPasswordData";
-export { parseEndToEndAuthInsertData } from "src/auth/EndToEndAuthInsertData";
+export {
+  endToEndAuthInsertSchema,
+  parseEndToEndAuthInsertData,
+} from "src/auth/EndToEndAuthInsertData";
 export { parseUserAuthProviders, parseUserAuthProvider } from "src/auth/UserAuthProvider";
 export { parseUserAuthProviderInsertData } from "src/auth/UserAuthProviderInsertData";
 export { signInDataSchema, parseSignInData } from "src/auth/SignInData";
