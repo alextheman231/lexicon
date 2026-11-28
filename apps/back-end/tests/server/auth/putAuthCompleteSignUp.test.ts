@@ -27,7 +27,7 @@ describe("PUT /api/v1/auth/complete-sign-up", () => {
     const factory = await fixtures.factory;
 
     const user = await factory.users.insert();
-    const token = await generateToken(user.id, "complete-sign-up");
+    const token = await generateToken(user.id, TokenPurpose.COMPLETE_SIGN_UP);
     const password = randomBytes(6).toString("hex");
 
     const data: ResetPasswordData = {
@@ -49,7 +49,7 @@ describe("PUT /api/v1/auth/complete-sign-up", () => {
     const factory = await fixtures.factory;
 
     const user = await factory.users.insert();
-    const token = await generateToken(user.id, "complete-sign-up");
+    const token = await generateToken(user.id, TokenPurpose.COMPLETE_SIGN_UP);
     const password = "password";
 
     const data: ResetPasswordData = {
@@ -68,7 +68,7 @@ describe("PUT /api/v1/auth/complete-sign-up", () => {
   });
   test("Fails with status code 404 if the user does not exist", async () => {
     const missingId = randomUUID();
-    const token = await generateToken(missingId, "complete-sign-up");
+    const token = await generateToken(missingId, TokenPurpose.COMPLETE_SIGN_UP);
     const password = randomBytes(6).toString("hex");
 
     const data: ResetPasswordData = {
@@ -147,7 +147,7 @@ describe("PUT /api/v1/auth/complete-sign-up", () => {
     const factory = await fixtures.factory;
 
     const user = await factory.users.insert();
-    const token = await generateToken(user.id, "complete-sign-up");
+    const token = await generateToken(user.id, TokenPurpose.COMPLETE_SIGN_UP);
     const password = randomBytes(6).toString("hex");
     const passwordAgain = randomBytes(6).toString("hex");
 

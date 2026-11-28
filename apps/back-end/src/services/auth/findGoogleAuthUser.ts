@@ -14,7 +14,7 @@ async function findGoogleAuthUser(
   claims: IDToken,
 ): Promise<UserAuthProvider | null> {
   const userAuthProvider = await selectUserAuthProvider(connection, {
-    provider: "google",
+    provider: AuthProvider.GOOGLE,
     providerUserId: claims.sub,
   });
 

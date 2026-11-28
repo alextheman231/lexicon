@@ -2,6 +2,7 @@ import type { Email } from "@lexicon/models";
 
 import type { Transaction } from "src/database/connection";
 
+import { TokenPurpose } from "src/models/auth/TokenPurpose";
 import generateToken from "src/services/auth/generateToken";
 import getSignUpLink from "src/services/auth/getSignUpLink";
 import changeEmailSent from "src/services/emails/changeEmailSent";
@@ -10,7 +11,7 @@ import renderHtmlTemplate from "src/utility/template/renderHtmlTemplate";
 
 async function sendCompleteSignUpEmail(connection: Transaction, email: Email) {
   console.info(`Sending ${email.ident} email ${email.id}`);
-  const token = await generateToken(email.recipientId, "complete-sign-up");
+  const token = await generateToken(email.recipientId, TokenPurpose.COMPLETE_SIGN_UP);
   await changeEmailSent(connection, email.id);
 
   const template = await renderHtmlTemplate("completeSignUp.html", {

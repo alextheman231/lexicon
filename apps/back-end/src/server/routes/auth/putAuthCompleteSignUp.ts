@@ -4,6 +4,7 @@ import { minutesToMs } from "@alextheman/utility";
 import { completeSignUpDataSchema, parseCompleteSignUpData, UserState } from "@lexicon/models";
 
 import { getConnection } from "src/database/connection";
+import { TokenPurpose } from "src/models/auth/TokenPurpose";
 import resetPassword from "src/services/auth/resetPassword";
 import verifyToken from "src/services/auth/verifyToken";
 import changeUserState from "src/services/users/changeUserState";
@@ -24,7 +25,7 @@ function putAuthCompleteSignUp(auth: Router) {
       const connection = getConnection();
 
       const data = parseCompleteSignUpData(request.body);
-      const userId = await verifyToken(data.token, "complete-sign-up");
+      const userId = await verifyToken(data.token, TokenPurpose.COMPLETE_SIGN_UP);
 
       if (data.password !== data.passwordAgain) {
         throw new APIError(

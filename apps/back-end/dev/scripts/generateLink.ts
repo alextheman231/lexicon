@@ -14,18 +14,20 @@ void (async () => {
 
   const [_, __, ___, userId, rawPurpose] = process.argv;
 
-  const purpose = az.with(z.enum(TokenPurpose).default("complete-sign-up")).parse(rawPurpose);
+  const purpose = az
+    .with(z.enum(TokenPurpose).default(TokenPurpose.COMPLETE_SIGN_UP))
+    .parse(rawPurpose);
 
   const token = await generateToken(userId, purpose);
 
   const baseUrl = "http://localhost:5173";
 
   switch (purpose) {
-    case "complete-sign-up": {
+    case TokenPurpose.COMPLETE_SIGN_UP: {
       console.info(getSignUpLink({ token, baseUrl }));
       break;
     }
-    case "forgotten-password": {
+    case TokenPurpose.FORGOTTEN_PASSWORD: {
       console.info(getResetPasswordLink({ token, baseUrl }));
       break;
     }
