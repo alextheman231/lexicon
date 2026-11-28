@@ -42,7 +42,7 @@ describe("POST /api/v1/users", () => {
     expect(user.displayName).toBe(data.displayName);
     expect(user.description).toBe(data.description);
     expect(user.email).toBe(data.email);
-    expect(user.state).toBe(UserState.UNVERIFIED);
+    expect(user.state).toBe(UserState.INCOMPLETE);
     assertNotNull(user.dateOfBirth);
     expect(isSameDate(new Date(user.dateOfBirth), data.dateOfBirth)).toBe(true);
 

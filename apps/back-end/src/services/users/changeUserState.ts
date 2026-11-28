@@ -35,8 +35,8 @@ async function changeUserState(
   }
 
   const allowedStateTransitions: Record<UserState, Array<UserState>> = {
-    [UserState.VERIFIED]: [UserState.UNVERIFIED],
-    [UserState.UNVERIFIED]: [UserState.VERIFIED],
+    [UserState.VERIFIED]: [UserState.INCOMPLETE],
+    [UserState.INCOMPLETE]: [UserState.VERIFIED],
   };
 
   if (!allowedStateTransitions[existingUser.state].includes(data.newState)) {
