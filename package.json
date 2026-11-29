@@ -34,7 +34,7 @@
     "@alextheman/configs": "1.5.3",
     "@faker-js/faker": "10.6.0",
     "@types/node": "26.6.6",
-    "alex-c-line": "2.18.3",
+    "alex-c-line": "2.19.0",
     "cross-env": "10.1.0",
     "husky": "9.1.7",
     "oxfmt": "0.79.0",
