@@ -205,8 +205,8 @@ importers:
         specifier: 26.6.6
         version: 26.6.6
       alex-c-line:
-        specifier: 2.18.3
-        version: 2.18.3(@types/node@26.6.6)(debug@4.4.3(supports-color@11.0.0))
+        specifier: 2.19.0
+        version: 2.19.0(@types/node@26.6.6)(debug@4.4.3(supports-color@11.0.0))
       cross-env:
         specifier: 10.1.0
         version: 10.1.0
@@ -516,6 +516,12 @@ packages:
 
   '@alextheman/utility@5.32.2':
     resolution: {integrity: sha512-zRTyQJ+sm73xbsB1Uk8Dxq3e14327HRAPy/idFU/J54o2n1LsAyN6fXU+xKpXdRW56CLWHl342tcRfl1SDxyTw==}
+    engines: {node: '>=22.3.0'}
+    peerDependencies:
+      zod: '>=4.6.6'
+
+  '@alextheman/utility@5.35.0':
+    resolution: {integrity: sha512-z0X76TC4N2vvm9bxkdX/sAJNj8Y+s9eyxK2PsJHcumM8KhGTbmU4SXkhWiu7kL3iyYGT/21cxHgFHzCimXuAIQ==}
     engines: {node: '>=22.3.0'}
     peerDependencies:
       zod: '>=4.6.6'
@@ -1297,9 +1303,9 @@ packages:
       '@types/node':
         optional: true
 
-  '@inquirer/prompts@8.8.0':
-    resolution: {integrity: sha512-yYVT2Eo3mafb9tnU2Mr3+wh5wLCWyspExqVoPSMCIfBIn3ZUTE4IDfbCMbMgXaOH0tH+JZEhOtfczQhDzOjIGg==}
-    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
+  '@inquirer/prompts@8.8.1':
+    resolution: {integrity: sha512-8zlCcD72QWvFAKnrT2TFckcgKOMXjPAaeBjp0IXXMpPLo8v41OZ8hS6MDUI5mw/Ow8NfOnSXguONheAxwdzrNw==}
+    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
     peerDependencies:
       '@types/node': '>=18'
     peerDependenciesMeta:
@@ -2823,8 +2829,8 @@ packages:
     resolution: {integrity: sha512-RZNwNclF7+MS/8bDg70amg32dyeZGZxiDuQmZxKLAlQjr3jGyLx+4Kkk58UO7D2QdgFIQCovuSuZESne6RG6XQ==}
     engines: {node: '>= 6.0.0'}
 
-  alex-c-line@2.18.3:
-    resolution: {integrity: sha512-xRB+enGaUPFB4J/AMPfjuXQhelGgO9U7fyBiuQZtjgWMcxw9gDn3ZOtenUdIRTE84nLS+mrSpxZbzmycI/lNJg==}
+  alex-c-line@2.19.0:
+    resolution: {integrity: sha512-XLYza1Bn4kmxxbczmM5SCYwxwazuTdQB6vq4wvohY9nlhRtTMVpDYgrBal3LeMOCMiZVXS9MBBWheZlyVPsL5g==}
     engines: {node: '>=22.3.0'}
     hasBin: true
 
@@ -3046,6 +3052,9 @@ packages:
     peerDependenciesMeta:
       supports-color:
         optional: true
+
+  decimal.js@10.6.0:
+    resolution: {integrity: sha512-YpgQiITW3JXGntzdUmyUR1V812Hn8T1YVXhCu+wO3OpS4eU9l4YdD3qjyiKdV6mvV29zapkMeD390UVEf2lkUg==}
 
   defu@6.1.7:
     resolution: {integrity: sha512-7z22QmUWiQ/2d0KkdYmANbRUVABpZ9SNYyH5vx6PZ+nE5bcC0l7uFvEfHlyld/HcGBFTL536ClDt3DEcSlEJAQ==}
@@ -3325,8 +3334,8 @@ packages:
       picomatch:
         optional: true
 
-  figlet@1.12.0:
-    resolution: {integrity: sha512-Ith3WsUi0N/EqGt+0/F6XnWhT04sohhH2tT0Dq7GdUmWbMTIoCbg2Jq9qKggmTO62ST5kRCfB311EmIMbizGyA==}
+  figlet@1.13.0:
+    resolution: {integrity: sha512-gtv594/YXiGqBNyxnz7OcJkFwJ8VHv8nKPQpg6lKNvkAj3tBVI5rP+sapaTQ96EsBl063MNZMGwCjB80ymcnXA==}
     engines: {node: '>= 17.0.0'}
     hasBin: true
 
@@ -4594,6 +4603,13 @@ snapshots:
       execa: 10.2.1
       zod: 4.6.7
 
+  '@alextheman/utility@5.35.0(zod@4.6.7)':
+    dependencies:
+      decimal.js: 10.6.0
+      dotenv: 18.0.10
+      execa: 10.2.1
+      zod: 4.6.7
+
   '@aws-sdk/checksums@3.1002.6':
     dependencies:
       '@aws-sdk/core': 3.981.1
@@ -5284,7 +5300,7 @@ snapshots:
     optionalDependencies:
       '@types/node': 26.6.6
 
-  '@inquirer/prompts@8.8.0(@types/node@26.6.6)':
+  '@inquirer/prompts@8.8.1(@types/node@26.6.6)':
     dependencies:
       '@inquirer/checkbox': 5.3.1(@types/node@26.6.6)
       '@inquirer/confirm': 6.4.1(@types/node@26.6.6)
@@ -6440,20 +6456,21 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  alex-c-line@2.18.3(@types/node@26.6.6)(debug@4.4.3(supports-color@11.0.0)):
+  alex-c-line@2.19.0(@types/node@26.6.6)(debug@4.4.3(supports-color@11.0.0)):
     dependencies:
-      '@alextheman/utility': 5.32.1(zod@4.6.7)
-      '@inquirer/prompts': 8.8.0(@types/node@26.6.6)
+      '@alextheman/utility': 5.35.0(zod@4.6.7)
+      '@inquirer/prompts': 8.8.1(@types/node@26.6.6)
       axios: 1.21.1(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
       boxen: 9.0.0
       chalk: 6.0.1
       commander: 15.1.0
       csv: 6.6.4
+      decimal.js: 10.6.0
       dotenv: 18.0.10
       dotenv-stringify: 3.0.1
       env-paths: 4.0.0
       execa: 10.2.1
-      figlet: 1.12.0
+      figlet: 1.13.0
       gray-matter: 4.0.3
       semver: 7.8.6
       supports-color: 11.0.0
@@ -6675,6 +6692,8 @@ snapshots:
       ms: 2.1.3
     optionalDependencies:
       supports-color: 5.5.0
+
+  decimal.js@10.6.0: {}
 
   defu@6.1.7: {}
 
@@ -6936,7 +6955,7 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.7
 
-  figlet@1.12.0:
+  figlet@1.13.0:
     dependencies:
       commander: 14.0.3
 
