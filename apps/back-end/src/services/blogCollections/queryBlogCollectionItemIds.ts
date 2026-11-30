@@ -13,7 +13,7 @@ async function queryBlogCollectionItemIds(
   connection: Connection,
   blogCollectionId: string,
   filters: BlogCollectionItemsFilter,
-) {
+): Promise<Array<string>> {
   const ids = await fetchValues(
     buildBlogCollectionItemsQuery(
       connection,
