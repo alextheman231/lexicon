@@ -16,7 +16,7 @@ async function setProfilePicture(
   connection: Transaction,
   userId: string,
   { file }: ProfilePictureData,
-) {
+): Promise<void> {
   const profilePictureFileKey = getProfilePictureFileKey({ userId, keyId: randomUUID() });
 
   await updateUser(connection, userId, {

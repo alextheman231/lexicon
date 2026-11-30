@@ -15,6 +15,15 @@ const config: OxlintConfig = {
   rules: {
     "typescript/consistent-return": "off",
   },
+  overrides: [
+    {
+      files: ["src/models/**/*.ts", "src/services/**/*.ts"],
+      excludeFiles: ["src/**/helpers/**/*.ts"],
+      rules: {
+        "typescript/explicit-module-boundary-types": "error",
+      },
+    },
+  ],
 };
 
 export default config;
