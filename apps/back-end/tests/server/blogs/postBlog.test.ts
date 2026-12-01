@@ -1,7 +1,6 @@
 import type { CreateBlogData } from "@lexicon/models";
 
 import { assertNotNull, isSameDate } from "@alextheman/utility";
-import { CodeError, DataError } from "@alextheman/utility/v6";
 import { BlogState, parseBlogView } from "@lexicon/models";
 import BlogFactory from "factory/blogs";
 import { describe, expect, test } from "vitest";
@@ -11,6 +10,8 @@ import { randomUUID } from "node:crypto";
 import TestFixtures from "tests/fixtures";
 import testClient from "tests/fixtures/testClient";
 
+import CodeError from "src/utility/errors/CodeError";
+import DataError from "src/utility/errors/DataError";
 import { LexiconErrorCode } from "src/utility/errors/LexiconErrorCode";
 
 describe("POST /api/v1/blogs", () => {

@@ -4,7 +4,7 @@ import type { ExpectErrorOptions } from "@alextheman/utility/v6";
 import type { LexiconErrorCode } from "src/utility/errors/LexiconErrorCode";
 
 import { containsKeys, isNonNullableObject, objectContainsKeys } from "@alextheman/utility";
-import { CodeError } from "@alextheman/utility/v6";
+import { checkCaughtError, CodeError } from "@alextheman/utility/v6";
 
 export const APIErrorCode = {
   BAD_REQUEST: "BAD_REQUEST",
@@ -132,7 +132,19 @@ class APIErrorBase<
     errorFunction: () => unknown,
     options?: ExpectErrorOptions<ErrorCode>,
   ): APIErrorBase<DataType, ErrorCode> {
-    return super.expectError(errorFunction, options) as APIErrorBase<DataType, ErrorCode>;
+    try {
+      errorFunction();
+    } catch (error) {
+      return checkCaughtError<ErrorCode, APIErrorBase<DataType, ErrorCode>>(
+        error,
+        (input) => {
+          return this.check<DataType, ErrorCode>(input);
+        },
+        options,
+      );
+    }
+
+    throw new Error(`Expected a ${this.name} to be thrown but none was thrown`);
   }
   /**
    * Gets the thrown `APIError` from a given asynchronous function if one was thrown, and re-throws any other errors, or throws a default `APIError` if no error thrown.
@@ -152,10 +164,19 @@ class APIErrorBase<
     errorFunction: () => Promise<unknown>,
     options?: ExpectErrorOptions<ErrorCode>,
   ): Promise<APIErrorBase<DataType, ErrorCode>> {
-    return (await super.expectErrorAsync(errorFunction, options)) as APIErrorBase<
-      DataType,
-      ErrorCode
-    >;
+    try {
+      await errorFunction();
+    } catch (error) {
+      return checkCaughtError<ErrorCode, APIErrorBase<DataType, ErrorCode>>(
+        error,
+        (input) => {
+          return this.check<DataType, ErrorCode>(input);
+        },
+        options,
+      );
+    }
+
+    throw new Error(`Expected a ${this.name} to be thrown but none was thrown`);
   }
   /**
    * Create a new `APIError` with the error code derived from the status directly.

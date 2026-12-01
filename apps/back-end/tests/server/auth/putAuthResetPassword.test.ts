@@ -4,7 +4,6 @@ import type { TokenExpiredErrorPayload } from "src/services/auth/errors/TokenExp
 import type { ResourceNotFoundErrorPayload } from "src/utility/errors/ResourceNotFoundError";
 
 import { assertNotNull, wait } from "@alextheman/utility";
-import { CodeError, DataError } from "@alextheman/utility/v6";
 import { verify } from "argon2";
 import { SignJWT } from "jose";
 import { describe, expect, test } from "vitest";
@@ -17,6 +16,8 @@ import testClient from "tests/fixtures/testClient";
 import { TokenPurpose } from "src/models/auth/TokenPurpose";
 import selectUser from "src/models/users/selectUser";
 import generateToken from "src/services/auth/generateToken";
+import CodeError from "src/utility/errors/CodeError";
+import DataError from "src/utility/errors/DataError";
 import { LexiconErrorCode } from "src/utility/errors/LexiconErrorCode";
 
 describe("PUT /api/v1/auth/reset-password", () => {
@@ -60,7 +61,7 @@ describe("PUT /api/v1/auth/reset-password", () => {
 
     const { body } = await testClient.put("/api/v1/auth/reset-password").send(data).expect(400);
 
-    const error = CodeError.expectError<LexiconErrorCode>(() => {
+    const error = CodeError.expectError(() => {
       throw body.error;
     });
 
