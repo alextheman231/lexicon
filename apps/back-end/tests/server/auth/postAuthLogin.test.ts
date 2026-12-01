@@ -7,7 +7,6 @@ import {
   isSameDate,
   UUID_REGEX_PATTERN,
 } from "@alextheman/utility";
-import { CodeError } from "@alextheman/utility/v6";
 import { describe, expect, test } from "vitest";
 
 import TestFixtures from "tests/fixtures";
@@ -16,6 +15,7 @@ import getSetCookies from "tests/server/auth/helpers/getSetCookies";
 
 import selectUserSession from "src/models/userSessions/selectUserSession";
 import hashPassword from "src/services/auth/hashPassword";
+import CodeError from "src/utility/errors/CodeError";
 import { LexiconErrorCode } from "src/utility/errors/LexiconErrorCode";
 
 describe("POST /api/v1/auth/login", () => {
@@ -74,7 +74,7 @@ describe("POST /api/v1/auth/login", () => {
 
     const { body } = await testClient.post("/api/v1/auth/login").send(data).expect(400);
 
-    const error = CodeError.expectError<LexiconErrorCode>(() => {
+    const error = CodeError.expectError(() => {
       throw body.error;
     });
 
@@ -88,7 +88,7 @@ describe("POST /api/v1/auth/login", () => {
 
     const { body } = await testClient.post("/api/v1/auth/login").send(data).expect(400);
 
-    const error = CodeError.expectError<LexiconErrorCode>(() => {
+    const error = CodeError.expectError(() => {
       throw body.error;
     });
 
@@ -108,7 +108,7 @@ describe("POST /api/v1/auth/login", () => {
 
     const { body } = await testClient.post("/api/v1/auth/login").send(data).expect(400);
 
-    const error = CodeError.expectError<LexiconErrorCode>(() => {
+    const error = CodeError.expectError(() => {
       throw body.error;
     });
 

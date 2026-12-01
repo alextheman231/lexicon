@@ -1,6 +1,5 @@
 import type { ChangePasswordData } from "@lexicon/models";
 
-import { CodeError } from "@alextheman/utility/v6";
 import { describe, expect, test } from "vitest";
 
 import { randomBytes } from "node:crypto";
@@ -10,6 +9,7 @@ import TestFixtures from "tests/fixtures";
 import updateUser from "src/models/users/updateUser";
 import hashPassword from "src/services/auth/hashPassword";
 import verifyPassword from "src/services/auth/verifyPassword";
+import CodeError from "src/utility/errors/CodeError";
 import { LexiconErrorCode } from "src/utility/errors/LexiconErrorCode";
 
 describe("PUT /api/v1/auth/change-password", () => {

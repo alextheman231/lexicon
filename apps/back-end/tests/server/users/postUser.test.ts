@@ -1,7 +1,6 @@
 import type { CreateUserData } from "@lexicon/models";
 
 import { assertNotNull, az, isSameDate } from "@alextheman/utility";
-import { CodeError } from "@alextheman/utility/v6";
 import { EmailIdent, UserState } from "@lexicon/models";
 import { eq } from "drizzle-orm";
 import { describe, expect, test } from "vitest";
@@ -14,6 +13,7 @@ import { emailsTable } from "src/database/schema";
 import selectUser from "src/models/users/selectUser";
 import selectUserStateHistory from "src/models/users/selectUserStateHistory";
 import fetchSole from "src/utility/databaseFilters/fetchSole";
+import CodeError from "src/utility/errors/CodeError";
 import { LexiconErrorCode } from "src/utility/errors/LexiconErrorCode";
 
 describe("POST /api/v1/users", () => {
@@ -108,7 +108,7 @@ describe("POST /api/v1/users", () => {
 
     const { body } = await testClient.post("/api/v1/users").send(data).expect(400);
 
-    const error = CodeError.expectError<LexiconErrorCode>(() => {
+    const error = CodeError.expectError(() => {
       throw body.error;
     });
 
