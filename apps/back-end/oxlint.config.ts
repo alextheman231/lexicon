@@ -14,6 +14,7 @@ const config: OxlintConfig = {
   extends: [baseConfig],
   rules: {
     "typescript/consistent-return": "off",
+    "typescript/no-unsafe-class-instance-assignment": "off",
   },
   overrides: [
     {
