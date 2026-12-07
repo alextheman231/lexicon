@@ -4,10 +4,6 @@ on:
   pull_request:
     types: [opened, edited]
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   add-risk-label:
     uses: alextheman231/github-actions/.github/workflows/add-risk-label.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
