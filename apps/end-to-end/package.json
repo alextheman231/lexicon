@@ -28,10 +28,10 @@
     "update-dependencies": "pnpm update --latest && pnpm update"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "dotenv": "18.0.10",
     "execa": "10.2.1",
-    "playwright": "1.65.1",
+    "playwright": "1.65.2",
     "tsx": "4.23.15"
   }
 }

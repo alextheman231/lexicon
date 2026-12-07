@@ -32,9 +32,9 @@
     "update-dependencies": "pnpm update --latest && pnpm update"
   },
   "dependencies": {
-    "lexical": "0.53.0"
+    "lexical": "0.54.0"
   },
   "devDependencies": {
-    "tsdown": "0.23.7"
+    "tsdown": "0.23.8"
   }
 }
