@@ -15,7 +15,6 @@ COPY patches ./patches
 RUN ["curl", "-fsSL", "https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem", "-o", "apps/back-end/aws-rds-global-bundle.pem"]
 
 RUN ["pnpm", "install", "--prod", "--frozen-lockfile"]
-RUN ["pnpm", "--dir", "packages/models", "run", "build"]
 
 EXPOSE 8080
 
