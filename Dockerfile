@@ -9,13 +9,13 @@ WORKDIR /app
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json tsconfig.json ./
 COPY apps/back-end ./apps/back-end
-COPY packages ./packages
+COPY packages/models ./packages/models
 COPY patches ./patches
 
 RUN ["curl", "-fsSL", "https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem", "-o", "apps/back-end/aws-rds-global-bundle.pem"]
 
 RUN ["pnpm", "install", "--prod", "--frozen-lockfile"]
-RUN ["pnpm", "run", "build-packages"]
+RUN ["pnpm", "--dir", "packages/models", "run", "build"]
 
 EXPOSE 8080
 
