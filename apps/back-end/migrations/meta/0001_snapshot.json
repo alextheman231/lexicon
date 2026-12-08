@@ -1,6 +1,6 @@
 {
-  "id": "8776ed55-b233-4c61-9e56-6de2cf5c6539",
-  "prevId": "04efbbb5-aa5a-4b4f-962a-cc257d511bf7",
+  "id": "a682ea80-3c84-4124-afb5-68a17e74435e",
+  "prevId": "43b7d136-df53-4b92-a668-00e6c2608b0b",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -63,12 +63,8 @@
           "name": "auth_providers_user_id_users_id_fk",
           "tableFrom": "auth_providers",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -78,216 +74,14 @@
         "provider_identity_unique": {
           "name": "provider_identity_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "provider",
-            "provider_user_id"
-          ]
+          "columns": ["provider", "provider_user_id"]
         },
         "user_provider_unique": {
           "name": "user_provider_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "user_id",
-            "provider"
-          ]
+          "columns": ["user_id", "provider"]
         }
       },
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.blog_collection_items": {
-      "name": "blog_collection_items",
-      "schema": "",
-      "columns": {
-        "blog_collection_id": {
-          "name": "blog_collection_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "blog_id": {
-          "name": "blog_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "item_number": {
-          "name": "item_number",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "blog_collection_item_number_per_blog_collection_unique": {
-          "name": "blog_collection_item_number_per_blog_collection_unique",
-          "columns": [
-            {
-              "expression": "item_number",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "blog_collection_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "blog_collection_blog_unique": {
-          "name": "blog_collection_blog_unique",
-          "columns": [
-            {
-              "expression": "blog_collection_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "blog_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "blog_collection_items_blog_collection_id_blog_collections_id_fk": {
-          "name": "blog_collection_items_blog_collection_id_blog_collections_id_fk",
-          "tableFrom": "blog_collection_items",
-          "tableTo": "blog_collections",
-          "columnsFrom": [
-            "blog_collection_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "blog_collection_items_blog_id_blogs_id_fk": {
-          "name": "blog_collection_items_blog_id_blogs_id_fk",
-          "tableFrom": "blog_collection_items",
-          "tableTo": "blogs",
-          "columnsFrom": [
-            "blog_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.blog_collections": {
-      "name": "blog_collections",
-      "schema": "",
-      "columns": {
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "description": {
-          "name": "description",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "name": {
-          "name": "name",
-          "type": "varchar(100)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "user_id": {
-          "name": "user_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "blog_collection_name_per_user_unique": {
-          "name": "blog_collection_name_per_user_unique",
-          "columns": [
-            {
-              "expression": "user_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "name",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "blog_collections_user_id_users_id_fk": {
-          "name": "blog_collections_user_id_users_id_fk",
-          "tableFrom": "blog_collections",
-          "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false
@@ -328,6 +122,12 @@
           "notNull": true,
           "default": "gen_random_uuid()"
         },
+        "revision": {
+          "name": "revision",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
         "revision_message": {
           "name": "revision_message",
           "type": "text",
@@ -337,12 +137,6 @@
         "title": {
           "name": "title",
           "type": "varchar(100)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "version": {
-          "name": "version",
-          "type": "integer",
           "primaryKey": false,
           "notNull": true
         }
@@ -358,7 +152,7 @@
               "nulls": "last"
             },
             {
-              "expression": "version",
+              "expression": "revision",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -379,7 +173,7 @@
               "nulls": "last"
             },
             {
-              "expression": "version",
+              "expression": "revision",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -396,25 +190,17 @@
           "name": "blog_revisions_blog_id_blogs_id_fk",
           "tableFrom": "blog_revisions",
           "tableTo": "blogs",
-          "columnsFrom": [
-            "blog_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
+          "columnsFrom": ["blog_id"],
+          "columnsTo": ["id"],
+          "onDelete": "no action",
           "onUpdate": "no action"
         },
         "blog_revisions_editor_id_users_id_fk": {
           "name": "blog_revisions_editor_id_users_id_fk",
           "tableFrom": "blog_revisions",
           "tableTo": "users",
-          "columnsFrom": [
-            "editor_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["editor_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -489,25 +275,17 @@
           "name": "blog_state_history_blog_id_blogs_id_fk",
           "tableFrom": "blog_state_history",
           "tableTo": "blogs",
-          "columnsFrom": [
-            "blog_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
+          "columnsFrom": ["blog_id"],
+          "columnsTo": ["id"],
+          "onDelete": "no action",
           "onUpdate": "no action"
         },
         "blog_state_history_revision_id_blog_revisions_id_fk": {
           "name": "blog_state_history_revision_id_blog_revisions_id_fk",
           "tableFrom": "blog_state_history",
           "tableTo": "blog_revisions",
-          "columnsFrom": [
-            "revision_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["revision_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -515,12 +293,8 @@
           "name": "blog_state_history_updated_by_id_users_id_fk",
           "tableFrom": "blog_state_history",
           "tableTo": "users",
-          "columnsFrom": [
-            "updated_by_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["updated_by_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -580,12 +354,8 @@
           "name": "blogs_author_id_users_id_fk",
           "tableFrom": "blogs",
           "tableTo": "users",
-          "columnsFrom": [
-            "author_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["author_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -643,18 +413,6 @@
           "notNull": true,
           "default": "gen_random_uuid()"
         },
-        "profile_picture_file_key": {
-          "name": "profile_picture_file_key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "profile_picture_file_name": {
-          "name": "profile_picture_file_name",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
         "updated_at": {
           "name": "updated_at",
           "type": "timestamp with time zone",
@@ -675,16 +433,12 @@
         "users_email_unique": {
           "name": "users_email_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "email"
-          ]
+          "columns": ["email"]
         },
         "users_username_unique": {
           "name": "users_username_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "username"
-          ]
+          "columns": ["username"]
         }
       },
       "policies": {},
@@ -759,12 +513,8 @@
           "name": "user_sessions_user_id_users_id_fk",
           "tableFrom": "user_sessions",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -780,19 +530,12 @@
     "public.AUTH_PROVIDER_T": {
       "name": "AUTH_PROVIDER_T",
       "schema": "public",
-      "values": [
-        "google",
-        "end-to-end"
-      ]
+      "values": ["google"]
     },
     "public.BLOG_STATE_T": {
       "name": "BLOG_STATE_T",
       "schema": "public",
-      "values": [
-        "draft",
-        "published",
-        "archived"
-      ]
+      "values": ["draft", "published", "archived"]
     }
   },
   "schemas": {},
