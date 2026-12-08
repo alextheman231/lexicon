@@ -11,7 +11,8 @@
   "files": [
     "dist",
     "templates",
-    "migrations"
+    "migrations",
+    "public"
   ],
   "type": "module",
   "sideEffects": true,
