@@ -182,7 +182,7 @@ jobs:
         run: pnpm run build-static
 
       - name: Apply migrations
-        run: pnpm run migrate-db
+        run: pnpm run migrate-db-prod
         working-directory: apps/back-end
         env:
           NODE_ENV: end-to-end

@@ -10,7 +10,7 @@ void (async () => {
   try {
     console.info("Applying migrations to database...");
     await migrate(connection, {
-      migrationsFolder: path.join(process.cwd(), "src", "database", "migrations"),
+      migrationsFolder: path.join(process.cwd(), "migrations"),
     });
     console.info("Migrations applied successfully!");
   } catch (error) {
