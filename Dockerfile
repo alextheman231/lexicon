@@ -8,7 +8,7 @@ ENV VITE_SENTRY_RELEASE=${GITHUB_SHA}
 WORKDIR /app
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json tsconfig.json ./
-COPY apps ./apps
+COPY apps/back-end ./apps/back-end
 COPY packages ./packages
 COPY patches ./patches
 
