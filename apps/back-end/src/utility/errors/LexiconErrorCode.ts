@@ -33,6 +33,7 @@ export const LexiconErrorCode = {
   RESOURCE_NOT_IN_REQUIRED_STATE: "RESOURCE_NOT_IN_REQUIRED_STATE",
   TEST_ERROR: "TEST_ERROR",
   TOKEN_EXPIRED: "TOKEN_EXPIRED",
+  TOO_MANY_REQUESTS: "TOO_MANY_REQUESTS",
   WEAK_PASSWORD: "WEAK_PASSWORD",
 } as const;
 export type LexiconErrorCode = ObjectValue<typeof LexiconErrorCode>;

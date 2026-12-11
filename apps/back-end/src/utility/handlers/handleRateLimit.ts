@@ -3,6 +3,7 @@ import RedisStore from "rate-limit-redis";
 
 import redisClient from "src/clients/redisClient";
 import loadEnvironment from "src/utility/env/loadEnvironment";
+import APIError from "src/utility/errors/APIError";
 
 interface RateLimitOptions {
   limit: number;
@@ -26,6 +27,13 @@ function handleRateLimit({ limit, windowMs }: RateLimitOptions) {
     limit,
     standardHeaders: "draft-8",
     legacyHeaders: false,
+    handler: () => {
+      throw new APIError(
+        429,
+        "TOO_MANY_REQUESTS",
+        "You are currently being rate-limited. Please try again later.",
+      );
+    },
     ...(store === undefined ? {} : { store }),
   });
 }

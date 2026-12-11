@@ -44,10 +44,6 @@ function formatError(
         ? error.response.data?.error
         : undefined;
 
-    if (error?.status === 429) {
-      return "You are currently being rate-limited. Please try again later.";
-    }
-
     if (CodeError.check(apiError)) {
       return resolveErrorFromCode(apiError, codeErrorMap, error.status);
     }
