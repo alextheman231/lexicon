@@ -205,8 +205,8 @@ importers:
         specifier: 26.6.12
         version: 26.6.12
       alex-c-line:
-        specifier: 2.20.0
-        version: 2.20.0(@types/node@26.6.12)(debug@4.4.3(supports-color@11.0.0))
+        specifier: 2.21.1
+        version: 2.21.1(@types/node@26.6.12)(debug@4.4.3(supports-color@11.0.0))
       cross-env:
         specifier: 10.1.0
         version: 10.1.0
@@ -2708,8 +2708,8 @@ packages:
     resolution: {integrity: sha512-RZNwNclF7+MS/8bDg70amg32dyeZGZxiDuQmZxKLAlQjr3jGyLx+4Kkk58UO7D2QdgFIQCovuSuZESne6RG6XQ==}
     engines: {node: '>= 6.0.0'}
 
-  alex-c-line@2.20.0:
-    resolution: {integrity: sha512-P11VohlVSnhytyRbiw+a/eSqmxSQS9QesOjHANmTLSmIxi6CGoBi1vV9waBrNsewGAvtqTR0p4PKTX9iHKwTTA==}
+  alex-c-line@2.21.1:
+    resolution: {integrity: sha512-SvCIfHfXvBIzc1Xa9OSEyzUwcnsXkLT/DiT+NSktI1667unOzhciEvVbLsfzwOO4J9PJvfKr+udSWrtuax0qSQ==}
     engines: {node: '>=22.3.0'}
     hasBin: true
 
@@ -6215,7 +6215,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  alex-c-line@2.20.0(@types/node@26.6.12)(debug@4.4.3(supports-color@11.0.0)):
+  alex-c-line@2.21.1(@types/node@26.6.12)(debug@4.4.3(supports-color@11.0.0)):
     dependencies:
       '@alextheman/utility': 5.36.0(zod@4.6.7)
       '@inquirer/prompts': 10.0.1(@types/node@26.6.12)
