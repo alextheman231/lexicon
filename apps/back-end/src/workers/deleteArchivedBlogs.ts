@@ -8,6 +8,7 @@ import { blogsTable, blogStateHistoryTable } from "src/database/schema";
 import deleteBlog from "src/models/blogs/deleteBlog";
 import fetchValues from "src/utility/databaseFilters/fetchValues";
 import handleWorkerCallback from "src/utility/handlers/handleWorkerCallback";
+import logIfNotTest from "src/utility/miscellaneous/logIfNotTest";
 
 const deleteArchivedBlogs = createTask(
   "1 0 * * *",
@@ -46,13 +47,13 @@ const deleteArchivedBlogs = createTask(
       );
 
       if (blogIdsToDelete.length === 0) {
-        console.info("No archived blogs to delete");
+        logIfNotTest("No archived blogs to delete");
         return { blogIdsToDelete, s: "s" };
       }
 
       const s = blogIdsToDelete.length === 1 ? "" : "s";
 
-      console.info(`Found ${blogIdsToDelete.length} archived blog${s} to delete`);
+      logIfNotTest(`Found ${blogIdsToDelete.length} archived blog${s} to delete`);
 
       for (const blogId of blogIdsToDelete) {
         await deleteBlog(transaction, blogId);
@@ -62,7 +63,7 @@ const deleteArchivedBlogs = createTask(
     });
 
     if (blogIdsToDelete.length !== 0) {
-      console.info(`Deleted ${blogIdsToDelete.length} blog${s} successfully`);
+      logIfNotTest(`Deleted ${blogIdsToDelete.length} blog${s} successfully`);
     }
   }),
 );
