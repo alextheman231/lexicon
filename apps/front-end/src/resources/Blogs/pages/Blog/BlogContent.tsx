@@ -1,4 +1,4 @@
-import { DataError } from "@alextheman/utility/v6";
+import { DataError } from "@alextheman/utility";
 import { LexicalErrorBoundary } from "@lexical/react/LexicalErrorBoundary";
 import { LexicalExtensionComposer } from "@lexical/react/LexicalExtensionComposer";
 import { RichTextPlugin } from "@lexical/react/LexicalRichTextPlugin";

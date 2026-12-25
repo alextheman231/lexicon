@@ -1,10 +1,14 @@
-import type { ObjectValue } from "@alextheman/utility";
-import type { ExpectErrorOptions } from "@alextheman/utility/v6";
+import type { ObjectValue, ExpectErrorOptions } from "@alextheman/utility";
 
 import type { LexiconErrorCode } from "src/utility/errors/LexiconErrorCode";
 
-import { containsKeys, isNonNullableObject, objectContainsKeys } from "@alextheman/utility";
-import { checkCaughtError, CodeError } from "@alextheman/utility/v6";
+import {
+  containsKeys,
+  isNonNullableObject,
+  objectContainsKeys,
+  checkCaughtError,
+  CodeError,
+} from "@alextheman/utility";
 
 export const APIErrorCode = {
   BAD_REQUEST: "BAD_REQUEST",

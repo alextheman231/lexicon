@@ -1,5 +1,5 @@
 import { Router as AlexRouter, Switch } from "@alextheman/components/routing";
-import { CodeError } from "@alextheman/utility/v6";
+import { CodeError } from "@alextheman/utility";
 import { Route } from "wouter";
 
 import AuthRequired from "src/components/AuthRequired";

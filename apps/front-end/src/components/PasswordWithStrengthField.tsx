@@ -3,7 +3,7 @@ import type { AlertColor } from "@mui/material/Alert";
 import type { PasswordFieldProps } from "src/components/PasswordField";
 
 import { useFieldContext } from "@alextheman/components/form";
-import { DataError } from "@alextheman/utility/v6";
+import { DataError } from "@alextheman/utility";
 import LinearProgress from "@mui/material/LinearProgress";
 import { useSelector } from "@tanstack/react-store";
 import { ZxcvbnFactory } from "@zxcvbn-ts/core";

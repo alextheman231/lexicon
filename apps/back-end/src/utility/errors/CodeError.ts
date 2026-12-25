@@ -1,7 +1,7 @@
 import type APIError from "src/utility/errors/APIError";
 import type { LexiconErrorCode } from "src/utility/errors/LexiconErrorCode";
 
-import { CodeError as AlexCodeError } from "@alextheman/utility/v6";
+import { CodeError as AlexCodeError } from "@alextheman/utility";
 
 import InternalServerError from "src/utility/errors/InternalServerError";
 

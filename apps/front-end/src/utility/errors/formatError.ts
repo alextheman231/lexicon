@@ -1,6 +1,6 @@
 import type { CodeErrorMap } from "src/utility/errors/errorFormatters";
 
-import { CodeError } from "@alextheman/utility/v6";
+import { CodeError } from "@alextheman/utility";
 import { isAxiosError } from "axios";
 
 import DEFAULT_ERROR_MESSAGE from "src/utility/errors/DEFAULT_ERROR_MESSAGE";
