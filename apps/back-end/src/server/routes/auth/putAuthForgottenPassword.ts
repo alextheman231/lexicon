@@ -27,11 +27,12 @@ function putAuthForgottenPassword(auth: Router) {
 
       const data = parseForgottenPasswordData(request.body);
 
-      await connection.transaction(async (transaction) => {
+      const shouldSendResponse = await connection.transaction(async (transaction) => {
         const user = await selectUser(transaction, { email: data.email });
 
         if (user === null) {
-          return response.status(200).send({});
+          response.status(200).send({});
+          return false;
         }
 
         await createEmail(transaction, {
@@ -42,9 +43,13 @@ function putAuthForgottenPassword(auth: Router) {
             username: user.displayName ?? user.username,
           },
         });
+
+        return true;
       });
 
-      response.status(200).send({});
+      if (shouldSendResponse) {
+        response.status(200).send({});
+      }
     }),
   );
 }
