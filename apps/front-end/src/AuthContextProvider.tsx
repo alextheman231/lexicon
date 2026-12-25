@@ -3,7 +3,7 @@ import type { OptionalOnCondition } from "@alextheman/utility";
 import type { UserProfile } from "@lexicon/models";
 import type { ReactNode } from "react";
 
-import { DataError } from "@alextheman/utility/v6";
+import { DataError } from "@alextheman/utility";
 import { createContext, use, useCallback, useMemo } from "react";
 
 import useQueryInvalidation from "src/hooks/query/useQueryInvalidation";

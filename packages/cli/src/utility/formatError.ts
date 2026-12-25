@@ -1,4 +1,4 @@
-import { DataError } from "@alextheman/utility/v6";
+import { DataError } from "@alextheman/utility";
 import { ExecaError } from "execa";
 
 function formatError(error: unknown): never {

@@ -1,7 +1,6 @@
-import type { CodeError } from "@alextheman/utility/v6";
+import type { CodeError } from "@alextheman/utility";
 
-import { az } from "@alextheman/utility";
-import { DataError } from "@alextheman/utility/v6";
+import { az, DataError } from "@alextheman/utility";
 import z from "zod";
 
 export type CodeErrorFormatter =
