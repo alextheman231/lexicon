@@ -7,10 +7,11 @@ import generateToken from "src/services/auth/generateToken";
 import getSignUpLink from "src/services/auth/getSignUpLink";
 import changeEmailSent from "src/services/emails/changeEmailSent";
 import sendEmail from "src/services/emails/sendEmail";
+import logIfNotTest from "src/utility/miscellaneous/logIfNotTest";
 import renderHtmlTemplate from "src/utility/template/renderHtmlTemplate";
 
 async function sendCompleteSignUpEmail(connection: Transaction, email: Email) {
-  console.info(`Sending ${email.ident} email ${email.id}`);
+  logIfNotTest(`Sending ${email.ident} email ${email.id}`);
   const token = await generateToken(email.recipientId, TokenPurpose.COMPLETE_SIGN_UP);
   await changeEmailSent(connection, email.id);
 
@@ -23,7 +24,7 @@ async function sendCompleteSignUpEmail(connection: Transaction, email: Email) {
     html: template,
   });
 
-  console.info(`${email.ident} email ${email.id} sent`);
+  logIfNotTest(`${email.ident} email ${email.id} sent`);
 }
 
 export default sendCompleteSignUpEmail;
