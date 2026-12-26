@@ -8,7 +8,7 @@ const queryKeys = {
   blogCollectionOptions: createQueryKey("blogCollectionOptions"),
   blogCollections: createQueryKey("blogCollections"),
   blogRevisions: createQueryKey("blogRevisions"),
-  blogs: createQueryKey("blog"),
+  blogs: createQueryKey("blogs"),
   metadata: createQueryKey("metadata"),
   users: createQueryKey("users"),
 };

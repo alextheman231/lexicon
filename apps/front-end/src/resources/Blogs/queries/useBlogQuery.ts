@@ -8,7 +8,7 @@ import queryKeys from "src/utility/query/queryKeys";
 
 function useBlogQuery(blogId: string, params?: BlogQueryStringInputType) {
   return useQuery<BlogView>({
-    queryKey: queryKeys.blogs({ blogId }, params),
+    queryKey: queryKeys.blogs({ blogId, ...params }),
     queryFn: async () => {
       const { data } = await lexiconAuthenticatedClient.get(`/api/v1/blogs/${blogId}`, { params });
       return parseBlogView(data.blog);
