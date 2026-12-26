@@ -1,7 +1,4 @@
-import type {
-  CreateListQueryBoundaryParameters,
-  QueryBoundaryDataMapProps,
-} from "@alextheman/components/QueryBoundary";
+import type { QueryBoundaryDataMapProps } from "@alextheman/components/QueryBoundary";
 import type { JSX } from "react";
 
 import type { LexiconQueryBoundaryComponentsBase } from "src/groups/QueryBoundary/creators/createBaseQueryBoundary";
@@ -13,19 +10,13 @@ import QueryBoundaryDataRowsMap from "src/groups/QueryBoundary/QueryBoundaryData
 
 export interface LexiconQueryBoundaryComponentsList<
   ItemType,
-> extends LexiconQueryBoundaryComponentsBase {
-  DataMap: (
-    props: Omit<QueryBoundaryDataMapProps<ItemType>, "data" | "isLoading" | "error">,
-  ) => JSX.Element;
-  DataRowsMap: (
-    props: Omit<QueryBoundaryDataRowsMapProps<ItemType>, "data" | "isLoading" | "error">,
-  ) => JSX.Element;
+> extends LexiconQueryBoundaryComponentsBase<Array<ItemType>> {
+  DataMap: (props: QueryBoundaryDataMapProps<ItemType>) => JSX.Element;
+  DataRowsMap: (props: QueryBoundaryDataRowsMapProps<ItemType>) => JSX.Element;
 }
 
-function createListQueryBoundary<ItemType>(
-  params: CreateListQueryBoundaryParameters<ItemType>,
-): LexiconQueryBoundaryComponentsList<ItemType> {
-  const baseComponents = createBaseQueryBoundary(params);
+function createListQueryBoundary<ItemType>(): LexiconQueryBoundaryComponentsList<ItemType> {
+  const baseComponents = createBaseQueryBoundary();
 
   return {
     ...baseComponents,
@@ -41,7 +32,6 @@ function createListQueryBoundary<ItemType>(
         if (nullableFallback !== undefined) {
           return (
             <QueryBoundaryDataMap
-              {...params.query}
               {...props}
               nullableFallback={nullableFallback}
               dataParser={dataParser}
@@ -51,7 +41,6 @@ function createListQueryBoundary<ItemType>(
         if (undefinedFallback !== undefined || nullFallback !== undefined) {
           return (
             <QueryBoundaryDataMap
-              {...params.query}
               {...props}
               undefinedFallback={undefinedFallback}
               nullFallback={nullFallback}
@@ -59,14 +48,13 @@ function createListQueryBoundary<ItemType>(
             />
           );
         }
-        return <QueryBoundaryDataMap {...params.query} {...props} dataParser={dataParser} />;
+        return <QueryBoundaryDataMap {...props} dataParser={dataParser} />;
       }
 
       if (itemParser !== undefined) {
         if (nullableFallback !== undefined) {
           return (
             <QueryBoundaryDataMap
-              {...params.query}
               {...props}
               nullableFallback={nullableFallback}
               itemParser={itemParser}
@@ -76,7 +64,6 @@ function createListQueryBoundary<ItemType>(
         if (undefinedFallback !== undefined || nullFallback !== undefined) {
           return (
             <QueryBoundaryDataMap
-              {...params.query}
               {...props}
               undefinedFallback={undefinedFallback}
               nullFallback={nullFallback}
@@ -84,47 +71,37 @@ function createListQueryBoundary<ItemType>(
             />
           );
         }
-        return <QueryBoundaryDataMap {...params.query} {...props} itemParser={itemParser} />;
+        return <QueryBoundaryDataMap {...props} itemParser={itemParser} />;
       }
 
       if (nullableFallback !== undefined) {
-        return (
-          <QueryBoundaryDataMap {...params.query} {...props} nullableFallback={nullableFallback} />
-        );
+        return <QueryBoundaryDataMap {...props} nullableFallback={nullableFallback} />;
       }
       if (undefinedFallback !== undefined || nullFallback !== undefined) {
         return (
           <QueryBoundaryDataMap
-            {...params.query}
             {...props}
             undefinedFallback={undefinedFallback}
             nullFallback={nullFallback}
           />
         );
       }
-      return <QueryBoundaryDataMap {...params.query} {...props} />;
+      return <QueryBoundaryDataMap {...props} />;
     },
     DataRowsMap: ({ undefinedFallback, nullFallback, nullableFallback, ...props }) => {
       if (nullableFallback !== undefined) {
-        return (
-          <QueryBoundaryDataRowsMap
-            {...params.query}
-            {...props}
-            nullableFallback={nullableFallback}
-          />
-        );
+        return <QueryBoundaryDataRowsMap {...props} nullableFallback={nullableFallback} />;
       }
       if (undefinedFallback !== undefined || nullFallback !== undefined) {
         return (
           <QueryBoundaryDataRowsMap
-            {...params.query}
             {...props}
             undefinedFallback={undefinedFallback}
             nullFallback={nullFallback}
           />
         );
       }
-      return <QueryBoundaryDataRowsMap {...params.query} {...props} />;
+      return <QueryBoundaryDataRowsMap {...props} />;
     },
   };
 }

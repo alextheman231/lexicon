@@ -1,7 +1,4 @@
-import type {
-  CreateBaseQueryBoundaryParameters,
-  DefaultQueryBoundaryComponentsBase,
-} from "@alextheman/components/QueryBoundary";
+import type { DefaultQueryBoundaryComponentsBase } from "@alextheman/components/QueryBoundary";
 import type { JSX } from "react";
 
 import type { QueryBoundaryErrorProps } from "src/groups/QueryBoundary/QueryBoundaryError";
@@ -10,39 +7,32 @@ import { createBaseQueryBoundary as createAlexBaseQueryBoundary } from "@alexthe
 
 import QueryBoundaryError from "src/groups/QueryBoundary/QueryBoundaryError";
 
-export interface LexiconQueryBoundaryComponentsBase extends Omit<
-  DefaultQueryBoundaryComponentsBase,
+export interface LexiconQueryBoundaryComponentsBase<DataType> extends Omit<
+  DefaultQueryBoundaryComponentsBase<DataType>,
   "Error" | "Fallback"
 > {
-  Error: (props: Omit<QueryBoundaryErrorProps, "data" | "isLoading" | "error">) => JSX.Element;
+  Error: (props: QueryBoundaryErrorProps) => JSX.Element;
 }
 
-function createBaseQueryBoundary<DataType>(
-  params: CreateBaseQueryBoundaryParameters<DataType>,
-): LexiconQueryBoundaryComponentsBase {
-  const baseComponents = createAlexBaseQueryBoundary(params);
+function createBaseQueryBoundary<DataType>(): LexiconQueryBoundaryComponentsBase<DataType> {
+  const baseComponents = createAlexBaseQueryBoundary<DataType>();
 
   return {
     ...baseComponents,
     Error: ({ children, codeErrorMap, errorFunction, ...props }) => {
       if (children !== undefined) {
-        return (
-          <QueryBoundaryError {...params.query} {...props}>
-            {children}
-          </QueryBoundaryError>
-        );
+        return <QueryBoundaryError {...props}>{children}</QueryBoundaryError>;
       }
       if (codeErrorMap !== undefined || errorFunction !== undefined) {
         return (
           <QueryBoundaryError
-            {...params.query}
             {...props}
             codeErrorMap={codeErrorMap}
             errorFunction={errorFunction}
           />
         );
       }
-      return <QueryBoundaryError {...params.query} {...props} />;
+      return <QueryBoundaryError {...props} />;
     },
   };
 }

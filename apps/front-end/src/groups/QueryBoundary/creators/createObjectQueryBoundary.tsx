@@ -1,7 +1,4 @@
-import type {
-  CreateObjectQueryBoundaryParameters,
-  QueryBoundaryValueProps,
-} from "@alextheman/components/QueryBoundary";
+import type { QueryBoundaryValueProps } from "@alextheman/components/QueryBoundary";
 import type { JSX } from "react";
 
 import type { LexiconQueryBoundaryComponentsItem } from "src/groups/QueryBoundary/creators/createItemQueryBoundary";
@@ -22,16 +19,14 @@ export interface LexiconQueryBoundaryObjectComponents<
    *
    * @throws {DataError} If the data provided by `createObjectQueryBoundary` is not an object, and the `strictlyRequireObject` prop is `true` (it is by default).
    */
-  Value: <Key extends keyof DataType>(
-    props: Omit<QueryBoundaryValueProps<DataType, Key>, "data" | "isLoading" | "error">,
-  ) => JSX.Element;
+  Value: <Key extends keyof DataType>(props: QueryBoundaryValueProps<DataType, Key>) => JSX.Element;
 }
 
-function createObjectQueryBoundary<DataType extends object = Record<PropertyKey, unknown>>(
-  params: CreateObjectQueryBoundaryParameters<DataType>,
-) {
-  const baseComponents = createItemQueryBoundary(params);
-  const { Value } = createAlexObjectQueryBoundary(params);
+function createObjectQueryBoundary<
+  DataType extends object = Record<PropertyKey, unknown>,
+>(): LexiconQueryBoundaryObjectComponents<DataType> {
+  const baseComponents = createItemQueryBoundary<DataType>();
+  const { Value } = createAlexObjectQueryBoundary<DataType>();
 
   return {
     ...baseComponents,

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { NavigationBottom as AlexNavigationBottom } from "@alextheman/components/routing";
-import { ThemeToggle } from "@alextheman/components/v8/theme";
+import { ThemeToggle } from "@alextheman/components/theme";
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
 import IconButton from "@mui/material/IconButton";

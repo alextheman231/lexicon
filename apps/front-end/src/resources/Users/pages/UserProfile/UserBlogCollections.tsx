@@ -17,6 +17,8 @@ interface UserBlogCollectionsProps {
   user: UserProfile;
 }
 
+const QueryBoundary = createListQueryBoundary<BlogCollectionView>();
+
 function UserBlogCollections({ user }: UserBlogCollectionsProps) {
   const pagination = usePagination<BlogCollectionView>({
     pageNumber: 0,
@@ -28,9 +30,6 @@ function UserBlogCollections({ user }: UserBlogCollectionsProps) {
   const { data, isPending, error } = useBlogCollectionsQuery({
     ...pagination.state.paginationSettings,
     userId: user.id,
-  });
-  const QueryBoundary = createListQueryBoundary({
-    query: { data: data?.blogCollections, isLoading: isPending, error },
   });
   const isLargeScreen = useIsLargeScreen();
   const { currentUser } = useAuth();
@@ -44,19 +43,22 @@ function UserBlogCollections({ user }: UserBlogCollectionsProps) {
           </Stack>
         </Button>
       ) : null}
-      {isLargeScreen ? (
-        <BlogCollectionsTable
-          PaginationGroup={PaginationGroup}
-          QueryBoundary={QueryBoundary}
-          totalRecordCount={data?.count}
-        />
-      ) : (
-        <BlogCollectionsList
-          PaginationGroup={PaginationGroup}
-          QueryBoundary={QueryBoundary}
-          totalRecordCount={data?.count}
-        />
-      )}
+      <QueryBoundary.Context data={data?.blogCollections} isLoading={isPending} error={error}>
+        <QueryBoundary.Error />
+        {isLargeScreen ? (
+          <BlogCollectionsTable
+            PaginationGroup={PaginationGroup}
+            QueryBoundary={QueryBoundary}
+            totalRecordCount={data?.count}
+          />
+        ) : (
+          <BlogCollectionsList
+            PaginationGroup={PaginationGroup}
+            QueryBoundary={QueryBoundary}
+            totalRecordCount={data?.count}
+          />
+        )}
+      </QueryBoundary.Context>
     </Stack>
   );
 }

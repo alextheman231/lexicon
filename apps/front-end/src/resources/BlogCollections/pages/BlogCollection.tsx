@@ -1,4 +1,4 @@
-import type { BlogCollectionItemSummary } from "@lexicon/models";
+import type { BlogCollectionView, BlogCollectionItemSummary } from "@lexicon/models";
 
 import { Page, useIsLargeScreen } from "@alextheman/components";
 import { InternalLink } from "@alextheman/components/routing";
@@ -18,6 +18,9 @@ interface BlogCollectionProps {
   blogCollectionId: string;
 }
 
+const QueryBoundaryCollection = createObjectQueryBoundary<BlogCollectionView>();
+const QueryBoundaryItems = createListQueryBoundary<BlogCollectionItemSummary>();
+
 function BlogCollection({ blogCollectionId }: BlogCollectionProps) {
   const { data, isPending, error } = useBlogCollectionQuery(blogCollectionId);
 
@@ -35,47 +38,52 @@ function BlogCollection({ blogCollectionId }: BlogCollectionProps) {
     error: itemsError,
   } = useBlogCollectionItemsQuery(blogCollectionId, pagination.state.paginationSettings);
 
-  const QueryBoundaryCollection = createObjectQueryBoundary({
-    query: { data, isLoading: isPending, error },
-  });
-  const QueryBoundaryItems = createListQueryBoundary({
-    query: { data: itemsPayload?.items, isLoading: isItemsPending, error: itemsError },
-  });
-
   const isLargeScreen = useIsLargeScreen();
 
   return (
     <Page
-      title={<QueryBoundaryCollection.Value propertyName="name" />}
+      title={
+        <QueryBoundaryCollection.Context data={data} isLoading={isPending} error={error}>
+          <QueryBoundaryCollection.Value propertyName="name" />
+        </QueryBoundaryCollection.Context>
+      }
       subtitle={
-        <QueryBoundaryCollection.Data>
-          {(blogCollection) => {
-            return (
-              <Typography variant="subtitle2">
-                By: {blogCollection.userDisplayName ?? blogCollection.username} (
-                <InternalLink to={`/users/${blogCollection.userId}`}>
-                  {blogCollection.username}
-                </InternalLink>
-                ), Created at: {formatDateAndTime(blogCollection.createdAt)}
-              </Typography>
-            );
-          }}
-        </QueryBoundaryCollection.Data>
+        <QueryBoundaryCollection.Context data={data} isLoading={isPending} error={error}>
+          <QueryBoundaryCollection.Data>
+            {(blogCollection) => {
+              return (
+                <Typography variant="subtitle2">
+                  By: {blogCollection.userDisplayName ?? blogCollection.username} (
+                  <InternalLink to={`/users/${blogCollection.userId}`}>
+                    {blogCollection.username}
+                  </InternalLink>
+                  ), Created at: {formatDateAndTime(blogCollection.createdAt)}
+                </Typography>
+              );
+            }}
+          </QueryBoundaryCollection.Data>
+        </QueryBoundaryCollection.Context>
       }
     >
-      {isLargeScreen ? (
-        <BlogCollectionItemsTable
-          PaginationGroup={PaginationGroup}
-          QueryBoundaryItems={QueryBoundaryItems}
-          totalRecordCount={itemsPayload?.count}
-        />
-      ) : (
-        <BlogCollectionItemsList
-          PaginationGroup={PaginationGroup}
-          QueryBoundaryItems={QueryBoundaryItems}
-          totalRecordCount={itemsPayload?.count}
-        />
-      )}
+      <QueryBoundaryItems.Context
+        data={itemsPayload?.items}
+        isLoading={isItemsPending}
+        error={itemsError}
+      >
+        {isLargeScreen ? (
+          <BlogCollectionItemsTable
+            PaginationGroup={PaginationGroup}
+            QueryBoundaryItems={QueryBoundaryItems}
+            totalRecordCount={itemsPayload?.count}
+          />
+        ) : (
+          <BlogCollectionItemsList
+            PaginationGroup={PaginationGroup}
+            QueryBoundaryItems={QueryBoundaryItems}
+            totalRecordCount={itemsPayload?.count}
+          />
+        )}
+      </QueryBoundaryItems.Context>
     </Page>
   );
 }

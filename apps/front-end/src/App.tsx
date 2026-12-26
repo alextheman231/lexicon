@@ -1,6 +1,6 @@
 import "@fontsource/inter";
 import { SnackbarProvider, Snackbars } from "@alextheman/components/snackbar";
-import { defaultThemeOptions } from "@alextheman/components/v8/theme";
+import { defaultThemeOptions } from "@alextheman/components/theme";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import deepmerge from "@mui/utils/deepmerge";
 import { ErrorBoundary } from "@sentry/react";

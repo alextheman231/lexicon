@@ -1,7 +1,4 @@
-import type {
-  CreateItemQueryBoundaryParameters,
-  QueryBoundaryDataProps,
-} from "@alextheman/components/QueryBoundary";
+import type { QueryBoundaryDataProps } from "@alextheman/components/QueryBoundary";
 import type { JSX } from "react";
 
 import type { LexiconQueryBoundaryComponentsBase } from "src/groups/QueryBoundary/creators/createBaseQueryBoundary";
@@ -13,24 +10,18 @@ import createBaseQueryBoundary from "src/groups/QueryBoundary/creators/createBas
 
 export interface LexiconQueryBoundaryComponentsItem<
   DataType,
-> extends LexiconQueryBoundaryComponentsBase {
-  Data: (
-    props: Omit<QueryBoundaryDataProps<DataType>, "data" | "isLoading" | "error">,
-  ) => JSX.Element;
+> extends LexiconQueryBoundaryComponentsBase<DataType> {
+  Data: (props: QueryBoundaryDataProps<DataType>) => JSX.Element;
 }
 
-function createItemQueryBoundary<DataType>(
-  params: CreateItemQueryBoundaryParameters<DataType>,
-): LexiconQueryBoundaryComponentsItem<DataType> {
-  const baseComponents = createBaseQueryBoundary(params);
-  const { Data } = createAlexItemQueryBoundary(params);
+function createItemQueryBoundary<DataType>(): LexiconQueryBoundaryComponentsItem<DataType> {
+  const baseComponents = createBaseQueryBoundary<DataType>();
+  const { Data } = createAlexItemQueryBoundary<DataType>();
 
   return {
     ...baseComponents,
     Data: ({ loadingFallback, ...props }) => {
-      return (
-        <Data {...params.query} loadingFallback={loadingFallback ?? <Skeleton />} {...props} />
-      );
+      return <Data loadingFallback={loadingFallback ?? <Skeleton />} {...props} />;
     },
   };
 }
