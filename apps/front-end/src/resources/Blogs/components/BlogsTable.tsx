@@ -17,6 +17,7 @@ import TableFooter from "@mui/material/TableFooter";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 
+import { useAuth } from "src/AuthContextProvider";
 import BlogDropdown from "src/resources/Blogs/components/BlogDropdown";
 import UserLink from "src/resources/Users/components/UserLink";
 
@@ -37,6 +38,7 @@ function BlogsTable({
   dateColumn = "publishedAt",
   cardContent,
 }: BlogsTableProps) {
+  const { currentUser } = useAuth();
   return (
     <Card>
       {cardContent ? (
@@ -60,11 +62,15 @@ function BlogsTable({
                   {dateColumn === "publishedAt" ? "Published at" : "Updated at"}
                 </PaginationGroup.TableSortLabel>
               </TableCell>
-              <TableCell>Actions</TableCell>
+              {currentUser !== null ? <TableCell>Actions</TableCell> : null}
             </TableRow>
           </TableHead>
           <TableBody>
-            <QueryBoundary.DataRowsMap columns={includeAuthor ? 4 : 3}>
+            <QueryBoundary.DataRowsMap
+              columns={
+                includeAuthor ? (currentUser !== null ? 4 : 3) : currentUser !== null ? 3 : 2
+              }
+            >
               {(blog) => {
                 return (
                   <TableRow>
@@ -88,9 +94,11 @@ function BlogsTable({
                           : "Not published yet"
                         : formatDateAndTime(blog.updatedAt)}
                     </TableCell>
-                    <TableCell>
-                      <BlogDropdown blog={blog} />
-                    </TableCell>
+                    {currentUser !== null ? (
+                      <TableCell>
+                        <BlogDropdown blog={blog} />
+                      </TableCell>
+                    ) : null}
                   </TableRow>
                 );
               }}
