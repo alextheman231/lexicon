@@ -19,6 +19,8 @@ interface UserBlogsProps {
   user: UserProfile;
 }
 
+const QueryBoundary = createListQueryBoundary<BlogSummary>();
+
 function UserBlogs({ user }: UserBlogsProps) {
   const isLargeScreen = useIsLargeScreen();
   const { currentUser } = useAuth();
@@ -36,10 +38,6 @@ function UserBlogs({ user }: UserBlogsProps) {
     ...pagination.state.paginationSettings,
     authorId: user.id,
     state: user.id === currentUser?.id ? stateFilter : BlogState.PUBLISHED,
-  });
-  const { rows: blogs, totalRecordCount } = data ?? {};
-  const QueryBoundary = createListQueryBoundary({
-    query: { data: blogs, isLoading: isPending, error },
   });
 
   const select = (
@@ -63,24 +61,26 @@ function UserBlogs({ user }: UserBlogsProps) {
           + Create Blog
         </Button>
       ) : null}
-      <QueryBoundary.Error />
-      {isLargeScreen ? (
-        <BlogsTable
-          cardContent={user.id === currentUser?.id ? select : null}
-          PaginationGroup={PaginationGroup}
-          QueryBoundary={QueryBoundary}
-          totalRecordCount={totalRecordCount}
-          dateColumn={BlogState.DRAFT ? "updatedAt" : "publishedAt"}
-        />
-      ) : (
-        <BlogsList
-          cardContent={user.id === currentUser?.id ? select : null}
-          PaginationGroup={PaginationGroup}
-          QueryBoundary={QueryBoundary}
-          totalRecordCount={totalRecordCount}
-          dateColumn={BlogState.DRAFT ? "updatedAt" : "publishedAt"}
-        />
-      )}
+      <QueryBoundary.Context data={data?.rows} isLoading={isPending} error={error}>
+        <QueryBoundary.Error />
+        {isLargeScreen ? (
+          <BlogsTable
+            cardContent={user.id === currentUser?.id ? select : null}
+            PaginationGroup={PaginationGroup}
+            QueryBoundary={QueryBoundary}
+            totalRecordCount={data?.totalRecordCount}
+            dateColumn={BlogState.DRAFT ? "updatedAt" : "publishedAt"}
+          />
+        ) : (
+          <BlogsList
+            cardContent={user.id === currentUser?.id ? select : null}
+            PaginationGroup={PaginationGroup}
+            QueryBoundary={QueryBoundary}
+            totalRecordCount={data?.totalRecordCount}
+            dateColumn={BlogState.DRAFT ? "updatedAt" : "publishedAt"}
+          />
+        )}
+      </QueryBoundary.Context>
     </Stack>
   );
 }

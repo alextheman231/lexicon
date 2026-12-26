@@ -371,8 +371,8 @@ importers:
   apps/front-end:
     dependencies:
       '@alextheman/components':
-        specifier: 7.12.4
-        version: 7.12.4(0f77af33446ee8a1daf4d350ca420a94)
+        specifier: 8.0.1
+        version: 8.0.1(0f77af33446ee8a1daf4d350ca420a94)
       '@emotion/react':
         specifier: 11.14.0
         version: 11.14.0(@types/react@19.3.4)(react@19.3.1)(supports-color@11.0.0)
@@ -481,8 +481,8 @@ importers:
 
 packages:
 
-  '@alextheman/components@7.12.4':
-    resolution: {integrity: sha512-tPbeLZJLX1rHzK61kpSnSedPo/tRQNhsRJPvUN2bEHZis7c5ZNQOvb6L2FvLdDf31VpvyrTPX/T3szKC9OH1wQ==}
+  '@alextheman/components@8.0.1':
+    resolution: {integrity: sha512-n0v1+IdvVtLRMN6x+rexAedGSA7VM0a0aSNRxd1wTAfBSWillieCcADdF3Mr9WlxxL5nT/6Jr1Lqx2VrSnTwGw==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@emotion/react': '>=11.0.0'
@@ -507,12 +507,6 @@ packages:
         optional: true
       oxlint-tsgolint:
         optional: true
-
-  '@alextheman/utility@5.35.0':
-    resolution: {integrity: sha512-z0X76TC4N2vvm9bxkdX/sAJNj8Y+s9eyxK2PsJHcumM8KhGTbmU4SXkhWiu7kL3iyYGT/21cxHgFHzCimXuAIQ==}
-    engines: {node: '>=22.3.0'}
-    peerDependencies:
-      zod: '>=4.6.6'
 
   '@alextheman/utility@5.36.0':
     resolution: {integrity: sha512-frkOW56ZaaZ3WeZ43FMr7jzNg3Ybpn1WL3AZe8/kcSmkNnhxSjFMYjt2Tvx0oYY3B8Ea0reJw+UNaFv5w4vrSA==}
@@ -4408,9 +4402,9 @@ packages:
 
 snapshots:
 
-  '@alextheman/components@7.12.4(0f77af33446ee8a1daf4d350ca420a94)':
+  '@alextheman/components@8.0.1(0f77af33446ee8a1daf4d350ca420a94)':
     dependencies:
-      '@alextheman/utility': 5.35.0(zod@4.6.7)
+      '@alextheman/utility': 5.36.0(zod@4.6.7)
       '@emotion/react': 11.14.0(@types/react@19.3.4)(react@19.3.1)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.3.4)(react@19.3.1)(supports-color@11.0.0))(@types/react@19.3.4)(react@19.3.1)(supports-color@11.0.0)
       '@mui/material': 9.6.0(@emotion/react@11.14.0(@types/react@19.3.4)(react@19.3.1)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.4)(react@19.3.1)(supports-color@11.0.0))(@types/react@19.3.4)(react@19.3.1)(supports-color@11.0.0))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -4433,13 +4427,6 @@ snapshots:
       oxlint-tsgolint: 7.1.2000
     transitivePeerDependencies:
       - zod
-
-  '@alextheman/utility@5.35.0(zod@4.6.7)':
-    dependencies:
-      decimal.js: 10.6.0
-      dotenv: 18.0.10
-      execa: 10.2.1
-      zod: 4.6.7
 
   '@alextheman/utility@5.36.0(zod@4.6.7)':
     dependencies:

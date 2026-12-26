@@ -10,7 +10,7 @@ import ErrorMessage from "src/components/ErrorMessage";
 
 export type QueryBoundaryItemWrapperProps<DataType> = Omit<QueryBoundaryErrorProps, "children"> & {
   errorFallback?: ReactNode | ((error: unknown) => ReactNode);
-} & QueryBoundaryDataProps<DataType>;
+} & QueryBoundaryDataProps<DataType> & { data: DataType; isLoading: boolean; error: unknown };
 
 function QueryBoundaryItemWrapper<DataType>({
   children,

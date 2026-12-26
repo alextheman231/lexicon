@@ -1,3 +1,4 @@
+import type { BlogCollectionOption, BlogView } from "@lexicon/models";
 import type { DialogProps } from "@mui/material/Dialog";
 
 import { createListQueryBoundary } from "@alextheman/components/QueryBoundary";
@@ -28,6 +29,8 @@ interface BlogCollectionsFormProps extends Omit<DialogProps, "onClose" | "onSubm
   onSubmit: (data: BlogCollectionsFormValidatedType) => void | Promise<void>;
   blogId: string;
 }
+const QueryBoundaryBlog = createObjectQueryBoundary<BlogView>();
+const QueryBoundaryOptions = createListQueryBoundary<BlogCollectionOption>();
 
 function BlogCollectionsForm({
   open,
@@ -42,12 +45,6 @@ function BlogCollectionsForm({
     isPending: isOptionsPending,
     error: optionsError,
   } = useBlogCollectionOptionsQuery({ selectedBlogId: blogId });
-  const QueryBoundaryOptions = createListQueryBoundary({
-    query: { data: optionsData, isLoading: isOptionsPending, error: optionsError },
-  });
-  const QueryBoundaryBlog = createObjectQueryBoundary({
-    query: { data, isLoading: isPending, error },
-  });
 
   const form = useAppForm({
     validators: {
@@ -72,11 +69,13 @@ function BlogCollectionsForm({
   return (
     <Dialog open={open} onClose={onClose} {...props}>
       <DialogTitle>
-        <QueryBoundaryBlog.Data>
-          {(blog) => {
-            return `Add "${blog.title}" to collection(s)`;
-          }}
-        </QueryBoundaryBlog.Data>
+        <QueryBoundaryBlog.Context data={data} isLoading={isPending} error={error}>
+          <QueryBoundaryBlog.Data>
+            {(blog) => {
+              return `Add "${blog.title}" to collection(s)`;
+            }}
+          </QueryBoundaryBlog.Data>
+        </QueryBoundaryBlog.Context>
       </DialogTitle>
       <form
         onSubmit={async (event) => {
@@ -89,33 +88,39 @@ function BlogCollectionsForm({
             <form.AppField name="blogCollectionIds">
               {(field) => {
                 return (
-                  <QueryBoundaryOptions.DataMap>
-                    {(option) => {
-                      return (
-                        <ListItem>
-                          <FormControlLabel
-                            label={option.name}
-                            control={
-                              <Checkbox
-                                checked={field.state.value.includes(option.id)}
-                                onChange={(event) => {
-                                  if (event.target.checked) {
-                                    field.handleChange([...field.state.value, option.id]);
-                                  } else {
-                                    field.handleChange(
-                                      field.state.value.filter((id) => {
-                                        return id !== option.id;
-                                      }),
-                                    );
-                                  }
-                                }}
-                              />
-                            }
-                          />
-                        </ListItem>
-                      );
-                    }}
-                  </QueryBoundaryOptions.DataMap>
+                  <QueryBoundaryOptions.Context
+                    data={optionsData}
+                    isLoading={isOptionsPending}
+                    error={optionsError}
+                  >
+                    <QueryBoundaryOptions.DataMap>
+                      {(option) => {
+                        return (
+                          <ListItem>
+                            <FormControlLabel
+                              label={option.name}
+                              control={
+                                <Checkbox
+                                  checked={field.state.value.includes(option.id)}
+                                  onChange={(event) => {
+                                    if (event.target.checked) {
+                                      field.handleChange([...field.state.value, option.id]);
+                                    } else {
+                                      field.handleChange(
+                                        field.state.value.filter((id) => {
+                                          return id !== option.id;
+                                        }),
+                                      );
+                                    }
+                                  }}
+                                />
+                              }
+                            />
+                          </ListItem>
+                        );
+                      }}
+                    </QueryBoundaryOptions.DataMap>
+                  </QueryBoundaryOptions.Context>
                 );
               }}
             </form.AppField>

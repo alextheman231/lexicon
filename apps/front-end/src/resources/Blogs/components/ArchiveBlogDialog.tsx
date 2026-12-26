@@ -1,3 +1,4 @@
+import type { BlogView } from "@lexicon/models";
 import type { DialogProps } from "@mui/material/Dialog";
 
 import { createObjectQueryBoundary } from "@alextheman/components/QueryBoundary";
@@ -19,6 +20,8 @@ interface ArchiveBlogDialog extends Omit<DialogProps, "onClose" | "onSubmit"> {
   disabled?: boolean;
 }
 
+const QueryBoundaryBlog = createObjectQueryBoundary<BlogView>();
+
 function ArchiveBlogDialog({
   open,
   onClose,
@@ -28,44 +31,43 @@ function ArchiveBlogDialog({
   ...props
 }: ArchiveBlogDialog) {
   const { data, isPending, error } = useBlogQuery(blogId);
-  const QueryBoundaryBlog = createObjectQueryBoundary({
-    query: { data, isLoading: isPending, error },
-  });
 
   return (
-    <Dialog open={open} onClose={onClose} {...props}>
-      <DialogTitle>
-        <QueryBoundaryBlog.Error />
-        <QueryBoundaryBlog.Data>
-          {(blog) => {
-            return `Archive ${blog.title}`;
-          }}
-        </QueryBoundaryBlog.Data>
-      </DialogTitle>
-      <DialogContent>
-        <QueryBoundaryBlog.Data>
-          {(blog) => {
-            return (
-              <Stack spacing={2}>
-                <Typography>Are you sure you want to archive "{blog.title}"?</Typography>
-                <Typography>
-                  It will be archived for 30 days, after which it will be properly deleted.
-                </Typography>
-              </Stack>
-            );
-          }}
-        </QueryBoundaryBlog.Data>
-      </DialogContent>
-      <Divider />
-      <DialogActions>
-        <Button onClick={onClose} disabled={disabled}>
-          No
-        </Button>
-        <Button onClick={onSubmit} variant="contained" disabled={disabled}>
-          Yes
-        </Button>
-      </DialogActions>
-    </Dialog>
+    <QueryBoundaryBlog.Context data={data} isLoading={isPending} error={error}>
+      <Dialog open={open} onClose={onClose} {...props}>
+        <DialogTitle>
+          <QueryBoundaryBlog.Error />
+          <QueryBoundaryBlog.Data>
+            {(blog) => {
+              return `Archive ${blog.title}`;
+            }}
+          </QueryBoundaryBlog.Data>
+        </DialogTitle>
+        <DialogContent>
+          <QueryBoundaryBlog.Data>
+            {(blog) => {
+              return (
+                <Stack spacing={2}>
+                  <Typography>Are you sure you want to archive "{blog.title}"?</Typography>
+                  <Typography>
+                    It will be archived for 30 days, after which it will be properly deleted.
+                  </Typography>
+                </Stack>
+              );
+            }}
+          </QueryBoundaryBlog.Data>
+        </DialogContent>
+        <Divider />
+        <DialogActions>
+          <Button onClick={onClose} disabled={disabled}>
+            No
+          </Button>
+          <Button onClick={onSubmit} variant="contained" disabled={disabled}>
+            Yes
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </QueryBoundaryBlog.Context>
   );
 }
 

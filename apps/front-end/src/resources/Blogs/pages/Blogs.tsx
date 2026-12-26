@@ -14,6 +14,8 @@ import BlogsList from "src/resources/Blogs/components/BlogsList";
 import BlogsTable from "src/resources/Blogs/components/BlogsTable";
 import useBlogsQuery from "src/resources/Blogs/queries/useBlogsQuery";
 
+const QueryBoundary = createListQueryBoundary<BlogSummary>();
+
 function Blogs() {
   const isLargeScreen = useIsLargeScreen();
 
@@ -30,11 +32,6 @@ function Blogs() {
     ...pagination.state.paginationSettings,
     searchQuery,
     state: BlogState.PUBLISHED,
-  });
-  const { rows: blogs, totalRecordCount } = data ?? {};
-
-  const QueryBoundary = createListQueryBoundary({
-    query: { data: blogs, isLoading: isPending, error },
   });
 
   async function handleSearch() {
@@ -54,38 +51,39 @@ function Blogs() {
       subtitle="Take a look at some of our blogs."
     >
       <Stack spacing={1}>
-        <QueryBoundary.Error />
-        {isLargeScreen ? (
-          <BlogsTable
-            PaginationGroup={PaginationGroup}
-            QueryBoundary={QueryBoundary}
-            totalRecordCount={totalRecordCount}
-            includeAuthor
-            cardContent={
-              <Search
-                fullWidth
-                rawSearch={pagination.state.rawSearch}
-                setRawSearch={pagination.actions.setRawSearch}
-                handleSearch={handleSearch}
-              />
-            }
-          />
-        ) : (
-          <BlogsList
-            PaginationGroup={PaginationGroup}
-            QueryBoundary={QueryBoundary}
-            totalRecordCount={totalRecordCount}
-            includeAuthor
-            cardContent={
-              <Search
-                fullWidth
-                rawSearch={pagination.state.rawSearch}
-                setRawSearch={pagination.actions.setRawSearch}
-                handleSearch={handleSearch}
-              />
-            }
-          />
-        )}
+        <QueryBoundary.Context data={data?.rows} isLoading={isPending} error={error}>
+          <QueryBoundary.Error />
+          {isLargeScreen ? (
+            <BlogsTable
+              PaginationGroup={PaginationGroup}
+              QueryBoundary={QueryBoundary}
+              includeAuthor
+              cardContent={
+                <Search
+                  fullWidth
+                  rawSearch={pagination.state.rawSearch}
+                  setRawSearch={pagination.actions.setRawSearch}
+                  handleSearch={handleSearch}
+                />
+              }
+            />
+          ) : (
+            <BlogsList
+              PaginationGroup={PaginationGroup}
+              QueryBoundary={QueryBoundary}
+              totalRecordCount={data?.totalRecordCount}
+              includeAuthor
+              cardContent={
+                <Search
+                  fullWidth
+                  rawSearch={pagination.state.rawSearch}
+                  setRawSearch={pagination.actions.setRawSearch}
+                  handleSearch={handleSearch}
+                />
+              }
+            />
+          )}
+        </QueryBoundary.Context>
       </Stack>
     </Page>
   );
