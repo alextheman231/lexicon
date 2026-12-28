@@ -26,22 +26,22 @@
     "update-dependencies": "pnpm update --latest && pnpm update"
   },
   "dependencies": {
-    "@alextheman/components": "8.0.1",
+    "@alextheman/components": "8.0.2",
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
-    "@fontsource/inter": "5.3.2",
+    "@fontsource/inter": "6.0.1",
     "@lexical/react": "0.54.0",
     "@lexicon/models": "workspace:*",
     "@mui/material": "9.6.0",
     "@mui/utils": "9.6.0",
-    "@sentry/react": "11.28.0",
+    "@sentry/react": "11.29.0",
     "@tanstack/react-form": "1.33.6",
-    "@tanstack/react-query": "5.108.9",
+    "@tanstack/react-query": "5.108.11",
     "@tanstack/react-store": "0.11.4",
     "@zxcvbn-ts/core": "4.3.0",
     "@zxcvbn-ts/language-common": "4.2.0",
     "@zxcvbn-ts/language-en": "4.1.2",
-    "axios": "1.22.0",
+    "axios": "1.23.0",
     "lexical": "0.54.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -52,8 +52,8 @@
   "devDependencies": {
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "6.3.1",
-    "vite": "8.4.4"
+    "@vitejs/plugin-react": "6.4.0",
+    "vite": "8.4.6"
   },
   "engines": {
     "node": ">=26.0.0"

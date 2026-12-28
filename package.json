@@ -27,18 +27,18 @@
     "update-dependencies": "turbo run update-dependencies && pnpm update --latest && pnpm update"
   },
   "dependencies": {
-    "@alextheman/utility": "6.0.1",
+    "@alextheman/utility": "6.2.1",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@alextheman/configs": "1.5.5",
     "@faker-js/faker": "10.6.0",
     "@types/node": "26.6.12",
-    "alex-c-line": "2.21.1",
+    "alex-c-line": "2.21.4",
     "cross-env": "10.1.0",
     "husky": "9.1.7",
-    "oxfmt": "0.83.0",
-    "oxlint": "1.98.0",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
     "turbo": "2.11.17",
     "typescript": "7.1.2"
