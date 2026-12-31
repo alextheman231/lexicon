@@ -18,7 +18,7 @@ function putBlogStateById(blogs: Router) {
   blogs.put(
     RegExp(`^/(?<blogId>${UUID_REGEX_PATTERN})/state`),
     handleRateLimit({
-      limit: 5,
+      limit: 10,
       windowMs: secondsToMs(10),
     }),
     handleRequestBodyValidation(editBlogStateDataSchema),

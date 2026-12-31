@@ -19,7 +19,7 @@ function putBlogById(blogs: Router) {
   blogs.put(
     RegExp(`^/(?<blogId>${UUID_REGEX_PATTERN})$`),
     handleRateLimit({
-      limit: 5,
+      limit: 10,
       windowMs: secondsToMs(10),
     }),
     handleRequestBodyValidation(editBlogDataSchema),

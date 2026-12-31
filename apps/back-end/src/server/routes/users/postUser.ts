@@ -17,7 +17,7 @@ function postUser(users: Router) {
   users.post(
     "/",
     handleRateLimit({
-      limit: 5,
+      limit: 10,
       windowMs: secondsToMs(10),
     }),
     handleRequestBodyValidation(createUserDataSchema),
