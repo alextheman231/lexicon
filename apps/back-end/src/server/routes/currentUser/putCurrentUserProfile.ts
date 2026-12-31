@@ -13,7 +13,7 @@ function putCurrentUserProfile(currentUser: Router) {
   currentUser.put(
     "/profile",
     handleRateLimit({
-      limit: 5,
+      limit: 10,
       windowMs: secondsToMs(10),
     }),
     handleRequestBodyValidation(userProfileUpdateSchema),

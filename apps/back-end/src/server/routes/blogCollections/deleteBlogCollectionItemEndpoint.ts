@@ -16,7 +16,7 @@ function deleteBlogCollectionItemEndpoint(blogCollections: Router) {
       `^/(?<blogCollectionId>${UUID_REGEX_PATTERN})/items/(?<blogCollectionItemId>${UUID_REGEX_PATTERN})$`,
     ),
     handleRateLimit({
-      limit: 5,
+      limit: 10,
       windowMs: secondsToMs(10),
     }),
     handleAuthenticatedEndpointMiddleware<{

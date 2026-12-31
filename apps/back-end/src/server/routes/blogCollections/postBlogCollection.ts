@@ -13,7 +13,7 @@ function postBlogCollection(blogCollections: Router) {
   blogCollections.post(
     "/",
     handleRateLimit({
-      limit: 5,
+      limit: 10,
       windowMs: secondsToMs(10),
     }),
     handleRequestBodyValidation(createBlogCollectionDataSchema),
